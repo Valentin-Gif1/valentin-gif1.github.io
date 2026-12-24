@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valentín Carbone: proyectos de programación</title>
-<meta name="description" content="Proyectos de Valentín Carbone, estudiante de programación en la UTN. Se pueden probar desde la página, sin registrarse.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Valentín Carbone: proyectos de programación">
-<meta property="og:description" content="Turnos y cobros para un lavadero, pedidos y repartos, control de facturas y soporte técnico. Se prueban desde la página.">
+<title>Valentín Carbone | Desarrollo de software</title>
+<meta name="description" content="Aplicaciones web y sistemas de gestión desarrollados por Valentín Carbone, con demostraciones interactivas.">
+<meta name="theme-color" content="#0f1124">
+<meta property="og:title" content="Valentín Carbone | Desarrollo de software">
+<meta property="og:description" content="Aplicaciones web y sistemas de gestión, con demostraciones interactivas.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,10 +22,11 @@
   <div class="hoja hoja-1">
     <h1 class="nombre"><span>Valentín</span> <span>Carbone</span></h1>
     <div class="presentacion">
-      <p>Estudio programación en la UTN y hago sistemas para negocios chicos: turnos, cobros, pedidos, facturas y soporte.</p>
+      <p>Desarrollo aplicaciones web y sistemas de gestión para comercios y pymes: turnos, facturación, pedidos y soporte técnico.</p>
+      <p class="estudios">Tecnicatura Universitaria en Programación, UTN (en curso).</p>
       <p class="acciones">
-        <a class="boton" href="#probar">Probar los proyectos</a>
-        <a class="enlace" href="https://github.com/Valentin-Gif1">Ver mi GitHub</a>
+        <a class="boton" href="#probar">Ver demostraciones</a>
+        <a class="enlace" href="https://github.com/Valentin-Gif1">Perfil de GitHub</a>
       </p>
     </div>
   </div>
@@ -34,56 +35,57 @@
 <main>
 <div id="proyectos">
 
-<section class="pliego blanco" aria-labelledby="t-lavadero">
+<section class="pliego" aria-labelledby="t-lavadero">
   <div class="ancho dos">
     <div class="texto">
-      <h2 id="t-lavadero">Turnos y cobros para un lavadero de autos</h2>
-      <p>RR Detail es la app con la que un lavadero lleva su agenda, sus precios y la caja. Anda en la compu y en el celular, y sigue funcionando si se corta internet.</p>
-      <p>Cada cobro guarda los precios del momento: si después cambia la lista, los trabajos ya cobrados no se modifican.</p>
-      <p class="hecho">JavaScript, HTML y CSS sin frameworks. Firebase para el ingreso y la sincronización.</p>
+      <h2 id="t-lavadero">Sistema de gestión para un lavadero de autos</h2>
+      <p>RR Detail centraliza la agenda, la lista de precios, los cobros y la caja de un lavadero. Funciona en computadoras y celulares, y permite seguir trabajando sin conexión.</p>
+      <p>Cada cobro conserva los precios vigentes al momento de la operación, por lo que los cambios posteriores en la lista no alteran el historial.</p>
+      <p class="hecho">JavaScript, HTML y CSS, sin frameworks. Autenticación y sincronización con Firebase.</p>
       <p class="acciones">
-        <a class="boton" href="#probar" data-abrir="lavadero">Probar el lavadero</a>
-        <a class="enlace" href="https://github.com/Valentin-Gif1/rr-detail">Ver el código</a>
+        <a class="boton" href="#probar" data-abrir="lavadero">Abrir demostración</a>
+        <a class="enlace" href="https://github.com/Valentin-Gif1/rr-detail">Ver código</a>
       </p>
     </div>
     <div class="capturas">
-      <img src="img/panel-pc.webp" width="1280" height="800" alt="Panel de RR Detail en la compu, con los turnos y la caja del día. Los datos son inventados.">
-      <img class="celu" src="img/turnos-celular.webp" width="520" height="1125" alt="La lista de turnos en el celular.">
+      <img src="img/panel-pc.webp" width="1280" height="800" alt="Panel de RR Detail en una computadora, con los turnos y la caja del día. Los datos son inventados.">
+      <img class="celu" src="img/turnos-celular.webp" width="520" height="1125" alt="Lista de turnos en un celular.">
     </div>
   </div>
 </section>
 
-<section class="pliego rosa" aria-labelledby="t-pymes">
+<section class="pliego alto" aria-labelledby="t-pymes">
   <div class="ancho">
     <div class="texto">
-      <h2 id="t-pymes">Facturas y recibos que se controlan antes de sumarse</h2>
-      <p>El dueño de un negocio sube fotos y PDF. Claude, una inteligencia artificial, los lee y arma un Excel con lo que hay que cobrar y pagar. Lo dudoso no se suma: queda a confirmar, con una pregunta concreta.</p>
+      <h2 id="t-pymes">Automatización del registro de comprobantes</h2>
+      <p>Convierte facturas y recibos en una planilla de cuentas por cobrar y por pagar. La lectura de los documentos se realiza con Claude, un modelo de inteligencia artificial.</p>
+      <p>Antes de sumar un importe, controla que los totales coincidan y que el comprobante no esté repetido. Los casos dudosos quedan pendientes de confirmación.</p>
     </div>
     <div class="caso">
-      <div class="caso-elegir" role="group" aria-label="Elegí un comprobante">
-        <button type="button" data-caso="mancha" aria-pressed="true">Un recibo manchado</button>
-        <button type="button" data-caso="suma" aria-pressed="false">Una factura que no suma</button>
-        <button type="button" data-caso="repetida" aria-pressed="false">Una factura repetida</button>
+      <div class="caso-elegir" role="group" aria-label="Seleccionar un caso">
+        <button type="button" data-caso="suma" aria-pressed="true">Total que no coincide</button>
+        <button type="button" data-caso="ilegible" aria-pressed="false">Importe ilegible</button>
+        <button type="button" data-caso="repetida" aria-pressed="false">Factura duplicada</button>
       </div>
-      <img id="caso-foto" src="img/recibo-manchado.webp" width="1000" height="755" alt="">
+      <div id="caso-documento" class="documento"></div>
       <div id="caso-texto" aria-live="polite"></div>
     </div>
-    <p class="hecho">Está en prueba. El Excel y los controles funcionan con comprobantes inventados; falta probarlo con fotos reales y automatizar el envío semanal.</p>
+    <p class="hecho estado">En desarrollo. La planilla y los controles se verificaron con comprobantes de ejemplo. Resta validar la lectura de fotografías reales y el envío automático.</p>
     <p class="acciones">
-      <a class="boton" href="#probar" data-abrir="comprobantes">Probar los controles</a>
-      <a class="enlace" href="archivos/demo-plan-orden.xlsx" download>Descargar el Excel de ejemplo</a>
+      <a class="boton" href="#probar" data-abrir="comprobantes">Abrir demostración</a>
+      <a class="enlace" href="archivos/demo-plan-orden.xlsx" download>Descargar planilla de ejemplo</a>
     </p>
   </div>
 </section>
 
-<section class="pliego blanco" aria-labelledby="t-pedidos">
+<section class="pliego" aria-labelledby="t-pedidos">
   <div class="ancho dos espejo">
     <div class="texto">
-      <h2 id="t-pedidos">Pedidos y repartos para una distribuidora</h2>
-      <p>Cada pedido descuenta stock, pasa por preparación y sale en un reparto. Si se cancela, el stock vuelve. Los reportes muestran qué se vende, a quién y cuánto se tarda en entregar.</p>
-      <p>Dos pedidos hechos al mismo tiempo no pueden vender la misma unidad: el stock se controla y se descuenta en una sola operación.</p>
-      <p class="hecho">API en Java 21 con Spring Boot. Base de datos SQL, en H2 o PostgreSQL. Webhooks firmados para avisar a otros sistemas.</p>
-      <p class="acciones"><a class="boton" href="#probar" data-abrir="pedidos">Probar los pedidos</a></p>
+      <h2 id="t-pedidos">Gestión de pedidos y repartos</h2>
+      <p>Administra el ciclo completo de un pedido: ingreso, preparación, reparto y entrega. Incluye control de stock, historial de estados y reportes de ventas y demoras.</p>
+      <p>El stock se verifica y se descuenta en una única operación, lo que evita vender dos veces la misma unidad cuando ingresan pedidos simultáneos.</p>
+      <p class="hecho">API REST en Java 21 con Spring Boot. Base de datos SQL (H2 y PostgreSQL). Webhooks firmados para integrarse con otros sistemas.</p>
+      <p class="acciones"><a class="boton" href="#probar" data-abrir="pedidos">Abrir demostración</a></p>
     </div>
     <div class="capturas sola">
       <img src="img/pedidos.webp" width="1200" height="470" loading="lazy" alt="Lista de pedidos con cliente, localidad, estado y total. Los datos son inventados.">
@@ -91,22 +93,22 @@
   </div>
 </section>
 
-<section class="pliego amarillo" aria-labelledby="t-soporte">
+<section class="pliego alto" aria-labelledby="t-soporte">
   <div class="ancho dos parejo">
     <div class="texto">
-      <h2 id="t-soporte">Un bot que atiende el primer pedido de soporte</h2>
-      <p>Pregunta qué falla, da los pasos para resolverlo y, si no alcanza, abre un ticket para un técnico. Lo hice para Organización Empresarial, en la UTN, junto con los diagramas del proceso antes y después del bot.</p>
-      <p class="hecho">Python, con los problemas y los tickets en archivos CSV.</p>
+      <h2 id="t-soporte">Asistente de soporte técnico de nivel 1</h2>
+      <p>Identifica el problema por categoría, ofrece una solución paso a paso y, si no alcanza, genera un ticket para un técnico. El proyecto incluye el modelado del proceso en BPMN 2.0, antes y después de la automatización.</p>
+      <p class="hecho">Python, con almacenamiento en archivos CSV. Proyecto académico, UTN.</p>
       <p class="acciones">
-        <a class="boton" href="#probar" data-abrir="soporte">Probar el bot</a>
-        <a class="enlace" href="https://github.com/Valentin-Gif1/TPI-Organizacion-Empresarial-UTN">Ver el código</a>
+        <a class="boton" href="#probar" data-abrir="soporte">Abrir demostración</a>
+        <a class="enlace" href="https://github.com/Valentin-Gif1/TPI-Organizacion-Empresarial-UTN">Ver código</a>
       </p>
     </div>
     <div class="texto otros">
-      <h3>Otros trabajos de la facultad</h3>
+      <h3>Otros proyectos académicos</h3>
       <ul>
-        <li><a href="https://github.com/Valentin-Gif1/Analisis-Ventas-TUP">Análisis de ventas</a><br>Totales, producto más vendido y gráfico por mes, con Python y pandas.</li>
-        <li><a href="https://github.com/MateoPisanoDiFilippo/Trabajo-Practico-Integrador-Obligatorio.-Programaci-n-I.-UTN">Gestión de países</a><br>Alta, búsqueda, filtros y estadísticas por consola. Hecho en equipo, en Python.</li>
+        <li><a href="https://github.com/Valentin-Gif1/Analisis-Ventas-TUP">Análisis de ventas</a><br>Indicadores de facturación y evolución mensual, con Python y pandas.</li>
+        <li><a href="https://github.com/MateoPisanoDiFilippo/Trabajo-Practico-Integrador-Obligatorio.-Programaci-n-I.-UTN">Gestión de datos de países</a><br>Registro, búsqueda, filtros y estadísticas en Python. Trabajo en equipo.</li>
       </ul>
     </div>
   </div>
@@ -116,8 +118,8 @@
 
 <section class="carbonico" id="probar" aria-labelledby="t-probar">
   <div class="ancho">
-    <h2 id="t-probar">Probalos con lo que quieras</h2>
-    <p class="bajada">Empiezan vacíos y nada se guarda ni se envía. Cuando recargás o cerrás la página, se borra todo.</p>
+    <h2 id="t-probar">Demostraciones interactivas</h2>
+    <p class="bajada">Cada demostración comienza sin datos y admite cualquier contenido de prueba. Nada se guarda ni se envía: la información se elimina al recargar o cerrar la página.</p>
 
     <div class="solapas" role="tablist" aria-label="Proyectos para probar">
       <button role="tab" id="s-lavadero" aria-controls="p-lavadero" aria-selected="true">Lavadero</button>
@@ -127,21 +129,21 @@
     </div>
 
     <div class="mesa" role="tabpanel" id="p-lavadero" aria-labelledby="s-lavadero">
-      <p>Cargá un turno, después tocá Cobrar y armá el ticket. Los precios de la lista son de ejemplo y los podés cambiar.</p>
-      <iframe data-src="lavadero/index.html" title="Prueba de la app del lavadero"></iframe>
-      <p class="solo-celu"><a class="boton" href="lavadero/index.html" target="_blank" rel="noopener">Abrir la app del lavadero</a></p>
-      <p class="solo-compu"><a class="enlace" href="lavadero/index.html" target="_blank" rel="noopener">Abrirla en otra pestaña, vacía</a></p>
+      <p>Permite registrar turnos, calcular cobros y consultar la caja. La lista de precios es de ejemplo y se puede modificar.</p>
+      <iframe data-src="lavadero/index.html" title="Demostración del sistema del lavadero"></iframe>
+      <p class="solo-celu"><a class="boton" href="lavadero/index.html" target="_blank" rel="noopener">Abrir el sistema del lavadero</a></p>
+      <p class="solo-compu"><a class="enlace" href="lavadero/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></p>
     </div>
 
     <div class="mesa" role="tabpanel" id="p-pedidos" aria-labelledby="s-pedidos" hidden>
-      <p>Cargá un cliente y un producto, y creá un pedido. Si querés ver todo armado, tocá Cargar ejemplo. Esta prueba repite las reglas en JavaScript; la API en Java no corre acá.</p>
-      <iframe data-src="pedidos/index.html" title="Prueba del sistema de pedidos"></iframe>
+      <p>Para crear un pedido se necesitan un cliente y un producto. El botón «Cargar ejemplo» completa datos ficticios. Esta demostración reproduce las reglas en JavaScript; no ejecuta la API en Java.</p>
+      <iframe data-src="pedidos/index.html" title="Demostración del sistema de pedidos"></iframe>
       <p class="solo-celu"><a class="boton" href="pedidos/index.html" target="_blank" rel="noopener">Abrir el sistema de pedidos</a></p>
-      <p class="solo-compu"><a class="enlace" href="pedidos/index.html" target="_blank" rel="noopener">Abrirlo en otra pestaña, vacío</a></p>
+      <p class="solo-compu"><a class="enlace" href="pedidos/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></p>
     </div>
 
     <div class="mesa" role="tabpanel" id="p-comprobantes" aria-labelledby="s-comprobantes" hidden>
-      <p>Acá escribís los datos a mano, porque la lectura de fotos no está en esta prueba. Los controles son los mismos: probá con un total que no cierre, sin importe o con la misma factura dos veces.</p>
+      <p>Los datos se ingresan a mano, ya que esta demostración no incluye la lectura de documentos. Los controles se pueden comprobar con un total incorrecto, un importe faltante o una factura repetida.</p>
       <div class="planilla">
         <form id="f-comp" autocomplete="off" novalidate>
           <label>Tipo
@@ -153,7 +155,7 @@
           <label>IVA <input name="iva" inputmode="decimal" maxlength="15"></label>
           <label>Total impreso <input name="total" inputmode="decimal" maxlength="15"></label>
           <p id="f-aviso" class="aviso" role="alert"></p>
-          <button class="boton" type="submit">Cargar comprobante</button>
+          <button class="boton" type="submit">Registrar comprobante</button>
         </form>
         <div>
           <dl class="totales" aria-live="polite">
@@ -167,7 +169,7 @@
     </div>
 
     <div class="mesa" role="tabpanel" id="p-soporte" aria-labelledby="s-soporte" hidden>
-      <p>Es una versión para el navegador, con los mismos problemas y respuestas que el original en Python.</p>
+      <p>Versión para el navegador, con la misma base de problemas y soluciones que el original en Python.</p>
       <div id="charla" class="charla" aria-live="polite"></div>
       <div id="opciones" class="opciones"></div>
     </div>
@@ -177,7 +179,7 @@
 
 <footer class="pie">
   <div class="ancho">
-    <p>Valentín Carbone. Mis repositorios están en <a href="https://github.com/Valentin-Gif1">GitHub</a>.</p>
+    <p>Valentín Carbone. Código disponible en <a href="https://github.com/Valentin-Gif1">GitHub</a>.</p>
   </div>
 </footer>
 

@@ -1,7 +1,7 @@
 'use strict';
 // Todo lo que se carga en las pruebas vive en estas variables: no se guarda ni se envía.
 const $ = s => document.querySelector(s);
-const plata = n => '$ ' + n.toLocaleString('es-AR', { maximumFractionDigits: 2 });
+const plata = n => '$\u00a0' + n.toLocaleString('es-AR', { maximumFractionDigits: 2 });
 function crear(tag, texto, clase) {
   const e = document.createElement(tag);
   if (texto != null) e.textContent = texto; // textContent: lo que escribe el visitante nunca se interpreta como HTML
@@ -9,34 +9,54 @@ function crear(tag, texto, clase) {
   return e;
 }
 
-// ---------- Comprobantes de ejemplo ----------
+// ---------- Comprobantes de ejemplo (datos inventados) ----------
 const CASOS = {
-  mancha: {
-    foto: 'recibo-manchado', alt: 'Recibo de ejemplo con una mancha sobre el importe.', sello: 'A confirmar',
-    datos: [['Cliente', 'Kiosco La Esquina'], ['Factura', '0002-00000298'], ['Importe', 'No se lee', 1]],
-    texto: '¿Cuánto pagó Kiosco La Esquina el 18/12? El recibo es el R-0452.'
-  },
   suma: {
-    foto: 'factura-no-cierra', alt: 'Factura de ejemplo en la que el neto más el IVA no da el total.', sello: 'A confirmar',
-    datos: [['Neto más IVA', '$ 225.060'], ['Total impreso', '$ 252.060', 1]],
-    texto: '¿El total correcto es $ 225.060 o $ 252.060? Pueden ser dígitos invertidos.'
+    tipo: 'Factura', letra: 'A', emisor: 'Envases del Plata', numero: '0001-00000912', fecha: '15/12/2026', receptor: 'Distribuidora Los Aromos',
+    filas: [['Bidón vacío 5 L, 300 unidades', '$ 126.000'], ['Gatillo pulverizador, 120 unidades', '$ 60.000']],
+    cierre: [['Neto gravado', '$ 186.000'], ['IVA 21 %', '$ 39.060'], ['Total', '$ 252.060', 'marcado']],
+    sello: 'A confirmar', titulo: 'El total no coincide',
+    texto: 'El neto más el IVA suma $\u00a0225.060, pero el documento indica $\u00a0252.060. El importe no se registra hasta confirmar cuál es el correcto.'
+  },
+  ilegible: {
+    tipo: 'Recibo', letra: 'X', emisor: 'Distribuidora Los Aromos', numero: 'R-0452', fecha: '18/12/2026', receptor: 'Kiosco La Esquina',
+    filas: [['Pago de la factura 0002-00000298', ''], ['Forma de pago', 'Efectivo']],
+    cierre: [['Importe', '$ 000.000', 'borroso']],
+    sello: 'A confirmar', titulo: 'El importe no se puede leer',
+    texto: 'El sistema no estima el valor. Solicita el importe cobrado y mantiene la deuda sin cambios hasta recibir la respuesta.'
   },
   repetida: {
-    foto: 'factura-repetida', alt: 'Foto de una factura de ejemplo que ya había llegado en PDF.', sello: 'Duplicado',
-    datos: [['Proveedor', 'Química Andina'], ['Factura', '0003-00001842'], ['Total', '$ 629.200']],
-    texto: 'La misma factura había llegado en PDF. Se suma una sola vez.'
+    tipo: 'Factura', letra: 'A', emisor: 'Química Andina', numero: '0003-00001842', marcaNumero: true, fecha: '14/12/2026', receptor: 'Distribuidora Los Aromos',
+    filas: [],
+    cierre: [['Neto gravado', '$ 520.000'], ['IVA 21 %', '$ 109.200'], ['Total', '$ 629.200']],
+    sello: 'Duplicada', titulo: 'La factura ya estaba registrada',
+    texto: 'El mismo proveedor y número habían ingresado en otro archivo. El importe se suma una sola vez.'
   }
 };
 function mostrarCaso(k) {
-  const c = CASOS[k], dl = crear('dl');
+  const c = CASOS[k];
   document.querySelectorAll('[data-caso]').forEach(b => b.setAttribute('aria-pressed', b.dataset.caso === k));
-  $('#caso-foto').src = `img/${c.foto}.webp`;
-  $('#caso-foto').alt = c.alt;
-  c.datos.forEach(([t, d, mal]) => dl.append(crear('dt', t), crear('dd', d, mal ? 'mal' : '')));
-  $('#caso-texto').replaceChildren(dl, crear('p', c.sello, 'sello'), crear('p', c.texto));
+  const cab = crear('div', null, 'doc-cab'), izq = crear('div'), der = crear('div');
+  izq.append(crear('b', c.emisor), crear('span', `Para: ${c.receptor}`));
+  const num = crear('span', `N.º ${c.numero}`);
+  if (c.marcaNumero) num.className = 'marcado';
+  der.append(crear('b', c.tipo), num, crear('span', `Fecha: ${c.fecha}`));
+  cab.append(izq, crear('i', c.letra), der);
+  const tabla = (filas, clase) => {
+    const dl = crear('dl', null, clase);
+    filas.forEach(([t, d, marca]) => {
+      const dd = crear('dd'), v = crear('span', d, marca);
+      if (marca === 'borroso') { v.setAttribute('aria-hidden', 'true'); dd.append(crear('span', 'Ilegible', 'oculto')); }
+      dd.append(v);
+      const f = crear('div'); f.append(crear('dt', t), dd); dl.append(f);
+    });
+    return dl;
+  };
+  $('#caso-documento').replaceChildren(cab, ...(c.filas.length ? [tabla(c.filas, 'doc-filas')] : []), tabla(c.cierre, 'doc-cierre'), crear('small', 'Documento de ejemplo con datos inventados, sin validez fiscal.'));
+  $('#caso-texto').replaceChildren(crear('p', c.sello, 'sello'), crear('h3', c.titulo), crear('p', c.texto));
 }
 document.querySelectorAll('[data-caso]').forEach(b => b.addEventListener('click', () => mostrarCaso(b.dataset.caso)));
-mostrarCaso('mancha');
+mostrarCaso('suma');
 
 // ---------- Solapas ----------
 const solapas = [...document.querySelectorAll('[role=tab]')];
@@ -81,34 +101,34 @@ function leerImporte(t) {
 const clave = t => t.trim().toLowerCase().replace(/\s+/g, ' ');
 function controlar(c, anteriores) {
   if (anteriores.some(a => a.tipo === c.tipo && clave(a.quien) === clave(c.quien) && clave(a.numero) === clave(c.numero)))
-    return { estado: 'repetido', nota: 'Esta factura ya estaba cargada. No se suma de nuevo.' };
-  if (c.total === null) return { estado: 'duda', nota: `Falta el total. ¿De cuánto es la factura de ${c.quien}?` };
-  if (c.neto === null || c.iva === null) return { estado: 'duda', nota: 'Falta el neto o el IVA, así que no se puede controlar el total.' };
+    return { estado: 'repetido', nota: 'La factura ya estaba registrada.' };
+  if (c.total === null) return { estado: 'duda', nota: `Falta el total de la factura de ${c.quien}.` };
+  if (c.neto === null || c.iva === null) return { estado: 'duda', nota: 'Falta el neto o el IVA para verificar el total.' };
   const suma = Math.round((c.neto + c.iva) * 100) / 100;
-  if (Math.abs(suma - c.total) > 0.01) return { estado: 'duda', nota: `Neto más IVA da ${plata(suma)}, pero el total dice ${plata(c.total)}. ¿Cuál es el correcto?` };
-  return { estado: 'bien', nota: 'Los importes cierran.' };
+  if (Math.abs(suma - c.total) > 0.01) return { estado: 'duda', nota: `El neto más el IVA suma ${plata(suma)}, pero el total indica ${plata(c.total)}.` };
+  return { estado: 'bien', nota: 'Los importes coinciden.' };
 }
 function dibujarComprobantes() {
   const suma = t => comprobantes.filter(c => c.tipo === t && c.estado === 'bien').reduce((s, c) => s + c.total, 0);
   $('#t-cobrar').textContent = plata(suma('venta'));
   $('#t-pagar').textContent = plata(suma('compra'));
   $('#vaciar').hidden = !comprobantes.length;
-  const titulo = { bien: 'Sumada', duda: 'A confirmar, no se suma', repetido: 'Duplicada, no se suma' };
+  const titulo = { bien: 'Registrada', duda: 'A confirmar, no se suma', repetido: 'Duplicada, no se suma' };
   $('#lista-comp').replaceChildren(...(comprobantes.length ? comprobantes.map(c => {
     const li = crear('li', null, c.estado);
     li.append(crear('b', `${c.quien}, factura ${c.numero}`), crear('span', `${titulo[c.estado]}. ${c.nota}`));
     return li;
-  }) : [crear('li', 'Todavía no cargaste ningún comprobante.', 'vacia')]));
+  }) : [crear('li', 'No hay comprobantes registrados.', 'vacia')]));
 }
 $('#f-comp').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target.elements, c = { tipo: f.tipo.value, quien: f.quien.value.trim(), numero: f.numero.value.trim() };
   const fallar = (campo, txt) => { $('#f-aviso').textContent = txt; campo.focus(); };
-  if (!c.quien) return fallar(f.quien, 'Escribí un cliente o proveedor. Puede ser inventado.');
-  if (!c.numero) return fallar(f.numero, 'Escribí un número de factura. Sirve para detectar repetidas.');
+  if (!c.quien) return fallar(f.quien, 'Ingresá un cliente o proveedor. Puede ser ficticio.');
+  if (!c.numero) return fallar(f.numero, 'Ingresá un número de factura. Se usa para detectar duplicados.');
   for (const k of ['neto', 'iva', 'total']) {
     c[k] = leerImporte(f[k].value);
-    if (Number.isNaN(c[k])) return fallar(f[k], 'Escribí el importe solo con números, por ejemplo 1500 o 1.500,50.');
+    if (Number.isNaN(c[k])) return fallar(f[k], 'Ingresá el importe solo con números, por ejemplo 1500 o 1.500,50.');
   }
   Object.assign(c, controlar(c, comprobantes));
   comprobantes.push(c);
@@ -142,27 +162,27 @@ function ofrecer(lista) {
     return b;
   }));
 }
-const otraVez = () => ofrecer([['Hacer otra consulta', () => { charla.replaceChildren(); empezar(); }]]);
+const otraVez = () => ofrecer([['Iniciar otra consulta', () => { charla.replaceChildren(); empezar(); }]]);
 function escalar() {
-  decir('Acá el bot original abre un ticket y lo deja registrado para un técnico. En esta prueba no se registra nada.');
+  decir('En este punto, el sistema original genera un ticket y lo deriva a un técnico. Esta demostración no registra datos.');
   otraVez();
 }
 function empezar() {
-  decir('Hola, soy el asistente de soporte. ¿Con qué tenés el problema?');
+  decir('Bienvenido al soporte técnico. ¿En qué categoría se encuentra el problema?');
   const cats = [...new Set(PROBLEMAS.map(p => p.categoria))];
-  ofrecer([...cats.map(c => [c, () => elegir(c)]), ['No está en la lista', escalar]]);
+  ofrecer([...cats.map(c => [c, () => elegir(c)]), ['Otro problema', escalar]]);
 }
 function elegir(cat) {
-  decir('¿Cuál de estos se parece más?');
+  decir('Seleccioná la descripción que más se aproxime.');
   ofrecer([...PROBLEMAS.filter(p => p.categoria === cat).map(p => [p.descripcion, () => resolver(p)]), ['Mi problema es diferente', escalar]]);
 }
 function resolver(p) {
   if (p.escalar) {
-    decir('Este problema necesita un técnico. Mientras tanto, podés intentar esto:', p.pasos);
+    decir('Este problema requiere un técnico. Mientras tanto, se recomienda:', p.pasos);
     return escalar();
   }
-  decir('Probá estos pasos, en orden:', p.pasos);
-  decir('¿Se resolvió?');
-  ofrecer([['Sí', () => { decir('Listo, el caso queda resuelto.'); otraVez(); }], ['No', escalar]]);
+  decir('Pasos recomendados, en orden:', p.pasos);
+  decir('¿Se resolvió el problema?');
+  ofrecer([['Sí', () => { decir('El caso queda cerrado como resuelto.'); otraVez(); }], ['No', escalar]]);
 }
 empezar();
