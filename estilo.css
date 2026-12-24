@@ -137,10 +137,11 @@ a { color: var(--claro); }
 .contacto { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2rem, 5vw, 4rem); }
 .vias { margin: 0; }
 .vias div { display: grid; grid-template-columns: 9rem auto 1fr; align-items: baseline; gap: .25rem 1.5rem; padding: 1.1rem 0; }
+.vias div:has(.boton) { align-items: center; }
 .vias dt { color: var(--suave); }
 .vias dd { margin: 0; }
-.vias dd > a { font-size: clamp(1.3rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 700; font-stretch: 108%; letter-spacing: -.015em; text-decoration-color: var(--linea); text-decoration-thickness: 2px; text-underline-offset: .22em; }
-.vias dd > a:hover { text-decoration-color: currentColor; }
+.vias dd > a:not(.boton) { font-size: clamp(1.3rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 700; font-stretch: 108%; letter-spacing: -.015em; text-decoration-color: var(--linea); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.vias dd > a:not(.boton):hover { text-decoration-color: currentColor; }
 
 .pie { padding: 2.5rem 0; color: var(--suave); }
 .pie p { margin: 0; }
@@ -164,8 +165,9 @@ a { color: var(--claro); }
   .solapas { display: grid; grid-template-columns: 1fr 1fr; }
   .solapas button { border-radius: 0; }
   .doc-cab { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
-  .vias div { grid-template-columns: minmax(0, 1fr); }
+  .vias div, .vias div:has(.boton) { grid-template-columns: minmax(0, 1fr); }
   .vias .enlace { padding: .3rem 0; }
+  .vias .boton { margin-top: .6rem; }
   .doc-cab div:last-child { grid-column: 1 / -1; }
   .documento { font-size: .95rem; }
 }
