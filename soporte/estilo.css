@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  --fondo: #121416;
+  --panel: #1a1d20;
+  --linea: #2e3337;
+  --texto: #e6e8e8;
+  --gris: #9ba3a6;
+  --acento: #7fb8a4;
+  --alta: #f08a7d;
+  --media: #e2b866;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: baseline; gap: 8px 32px; flex-wrap: wrap; padding: 16px 24px 0; border-bottom: 1px solid var(--linea); }
+h1 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 600; }
+nav { display: flex; gap: 22px; }
+nav a { color: var(--gris); text-decoration: none; padding: 4px 0 11px; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--texto); }
+nav a.activo { color: var(--texto); border-color: var(--acento); }
+main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+h2 { margin: 0 0 16px; font-size: 1.3rem; font-weight: 600; }
+h3 { margin: 28px 0 10px; font-size: 1rem; font-weight: 600; }
+.demo { margin: 0; padding: 9px 24px; background: #20251f; color: #c9d3c4; font-size: .9rem; border-bottom: 1px solid var(--linea); }
+.demo[hidden] { display: none; }
+.gris { color: var(--gris); }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.barra h2 { margin: 0; }
+button, input, select, textarea { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid #4a5156; border-radius: 4px; padding: 8px 12px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--acento); }
+button.principal { background: var(--acento); border-color: var(--acento); color: #0f1614; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.chat { max-width: 680px; margin: 0 auto; }
+.linea { max-width: 84%; margin: 0 0 8px; padding: 9px 13px; background: var(--panel); border: 1px solid var(--linea); border-radius: 4px; width: fit-content; overflow-wrap: anywhere; }
+.linea.propia { margin-left: auto; background: #243a33; border-color: #35544a; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.escribir { display: flex; gap: 8px; margin-top: 14px; }
+.escribir input { flex: 1; min-width: 0; }
+
+.tabla { border: 1px solid var(--linea); background: var(--panel); overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--linea); }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--gris); font-size: .84rem; font-weight: 600; white-space: nowrap; }
+td.detalle { min-width: 220px; overflow-wrap: anywhere; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.vacio { margin: 0; padding: 22px; color: var(--gris); }
+.ALTA, .vencido { color: var(--alta); }
+.MEDIA { color: var(--media); }
+.BAJA { color: var(--gris); }
+.datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; margin: 0; }
+.datos dt { color: var(--gris); font-size: .86rem; }
+.datos dd { margin: 0; }
+.metricas dd { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.eventos { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--linea); }
+.eventos li { padding: 0 0 12px 14px; overflow-wrap: anywhere; }
+.eventos small { display: block; color: var(--gris); }
+.gestion { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-top: 16px; }
+.gestion label { flex: 1 1 260px; color: var(--gris); font-size: .88rem; }
+.gestion input { display: block; width: 100%; margin-top: 4px; }
+
+#mensaje { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 10px 16px; border-radius: 4px; background: #e6e8e8; color: #121416; }
+#mensaje:empty { display: none; }
+#mensaje.error { background: var(--alta); }
+@media (max-width: 640px) {
+  header { padding: 14px 16px 0; }
+  .demo { padding: 9px 16px; }
+  main { padding: 18px 16px; }
+  .linea { max-width: 94%; }
+}

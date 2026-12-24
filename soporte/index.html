@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" data-demo>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mesa de ayuda</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Mesa de ayuda</h1>
+    <nav id="menu" aria-label="Secciones">
+      <a href="#asistente">Asistente</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#metricas">Métricas</a>
+    </nav>
+  </header>
+  <p id="avisoDemo" class="demo" hidden>Demo: funciona en la memoria de esta pestaña y no guarda información. Al recargar, comienza de cero.</p>
+  <main id="contenido"></main>
+  <div id="mensaje" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

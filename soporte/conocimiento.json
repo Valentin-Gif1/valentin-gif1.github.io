@@ -1,0 +1,58 @@
+[
+  {
+    "categoria": "Red",
+    "problemas": [
+      {"titulo": "No se conecta a la red WiFi", "requiere_tecnico": false, "pasos": [
+        "Verificar que el WiFi esté activado en el equipo.",
+        "Olvidar la red y volver a conectarse con la contraseña.",
+        "Reiniciar el equipo."]},
+      {"titulo": "No se conecta a la VPN", "requiere_tecnico": false, "pasos": [
+        "Verificar que haya conexión a Internet sin la VPN.",
+        "Comprobar que el cliente de VPN esté actualizado.",
+        "Volver a escribir el usuario y la contraseña. El área de soporte nunca solicita la contraseña.",
+        "Cerrar el cliente de VPN y reintentar la conexión."]},
+      {"titulo": "No hay acceso a Internet", "requiere_tecnico": true, "pasos": [
+        "Verificar que el cable de red esté conectado o el WiFi activo.",
+        "Ejecutar ping 8.8.8.8 en el símbolo del sistema y anotar el resultado.",
+        "Consultar si otros equipos del sector tienen el mismo problema."]}
+    ]
+  },
+  {
+    "categoria": "Hardware",
+    "problemas": [
+      {"titulo": "El monitor no enciende o no muestra imagen", "requiere_tecnico": true, "pasos": [
+        "Verificar que el monitor esté enchufado y encendido.",
+        "Revisar que el cable de video esté firme en ambos extremos.",
+        "Confirmar que la computadora esté encendida."]},
+      {"titulo": "El teclado no funciona", "requiere_tecnico": false, "pasos": [
+        "Desconectar y volver a conectar el teclado.",
+        "Probar en otro puerto USB.",
+        "Reiniciar el equipo."]},
+      {"titulo": "La computadora no enciende", "requiere_tecnico": true, "pasos": [
+        "Verificar que el cable de alimentación esté conectado.",
+        "Probar el tomacorriente con otro dispositivo.",
+        "Mantener presionado el botón de encendido durante 10 segundos, soltar y volver a encender."]}
+    ]
+  },
+  {
+    "categoria": "Software",
+    "problemas": [
+      {"titulo": "Pantalla azul en Windows", "requiere_tecnico": true, "pasos": [
+        "Anotar el código de error que aparece en la pantalla.",
+        "Reiniciar el equipo y comprobar si se repite.",
+        "Desconectar los dispositivos USB agregados recientemente."]},
+      {"titulo": "La impresora no imprime", "requiere_tecnico": false, "pasos": [
+        "Verificar que la impresora esté encendida, con papel y conectada.",
+        "Abrir la cola de impresión y cancelar los trabajos detenidos.",
+        "Apagar y encender la impresora, y volver a imprimir."]},
+      {"titulo": "Office no abre o informa un error de licencia", "requiere_tecnico": false, "pasos": [
+        "Cerrar todas las aplicaciones de Office.",
+        "Verificar que la sesión iniciada corresponda a la cuenta de trabajo.",
+        "Reparar Office desde Configuración, Aplicaciones, Modificar."]},
+      {"titulo": "Outlook no envía ni recibe correos", "requiere_tecnico": true, "pasos": [
+        "Verificar la conexión a Internet.",
+        "Comprobar que la opción Trabajar sin conexión esté desactivada.",
+        "Ingresar al correo desde el navegador y anotar si funciona."]}
+    ]
+  }
+]

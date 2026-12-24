@@ -94,23 +94,28 @@
 </section>
 
 <section class="pliego alto" aria-labelledby="t-soporte">
-  <div class="ancho dos parejo">
+  <div class="ancho dos">
     <div class="texto">
-      <h2 id="t-soporte">Asistente de soporte técnico de nivel 1</h2>
-      <p>Identifica el problema por categoría, ofrece una solución paso a paso y, si no alcanza, genera un ticket para un técnico. El proyecto incluye el modelado del proceso en BPMN 2.0, antes y después de la automatización.</p>
-      <p class="hecho">Python, con almacenamiento en archivos CSV. Proyecto académico, UTN.</p>
-      <p class="acciones">
-        <a class="boton" href="#probar" data-abrir="soporte">Abrir demostración</a>
-        <a class="enlace" href="https://github.com/Valentin-Gif1/TPI-Organizacion-Empresarial-UTN">Ver código</a>
-      </p>
+      <h2 id="t-soporte">Mesa de ayuda para soporte técnico</h2>
+      <p>Un asistente virtual guía el diagnóstico inicial con un flujo definido y deriva los casos sin resolver como tickets, con prioridad y plazo de atención.</p>
+      <p>Cada ticket conserva su historial, desde la primera consulta hasta el cierre. Las métricas muestran los casos por categoría y los resueltos sin intervención de un técnico.</p>
+      <p class="hecho">Python con Flask. Base de datos SQLite.</p>
+      <p class="acciones"><a class="boton" href="#probar" data-abrir="soporte">Abrir demostración</a></p>
     </div>
-    <div class="texto otros">
-      <h3>Otros proyectos académicos</h3>
-      <ul>
-        <li><a href="https://github.com/Valentin-Gif1/Analisis-Ventas-TUP">Análisis de ventas</a><br>Indicadores de facturación y evolución mensual, con Python y pandas.</li>
-        <li><a href="https://github.com/MateoPisanoDiFilippo/Trabajo-Practico-Integrador-Obligatorio.-Programaci-n-I.-UTN">Gestión de datos de países</a><br>Registro, búsqueda, filtros y estadísticas en Python. Trabajo en equipo.</li>
-      </ul>
+    <div class="capturas sola">
+      <img src="img/tickets.webp" width="1200" height="470" loading="lazy" alt="Lista de tickets con problema, solicitante, prioridad, estado y vencimiento. Los datos son inventados.">
     </div>
+  </div>
+</section>
+
+<section class="pliego otros" aria-labelledby="t-otros">
+  <div class="ancho">
+    <h2 id="t-otros">Proyectos académicos</h2>
+    <ul>
+      <li><a href="https://github.com/Valentin-Gif1/TPI-Organizacion-Empresarial-UTN">Chatbot de soporte técnico</a><br>Primera versión de la mesa de ayuda, por consola, con el proceso modelado en BPMN 2.0.</li>
+      <li><a href="https://github.com/Valentin-Gif1/Analisis-Ventas-TUP">Análisis de ventas</a><br>Indicadores de facturación y evolución mensual, con Python y pandas.</li>
+      <li><a href="https://github.com/MateoPisanoDiFilippo/Trabajo-Practico-Integrador-Obligatorio.-Programaci-n-I.-UTN">Gestión de datos de países</a><br>Registro, búsqueda, filtros y estadísticas en Python. Trabajo en equipo.</li>
+    </ul>
   </div>
 </section>
 
@@ -169,9 +174,10 @@
     </div>
 
     <div class="mesa" role="tabpanel" id="p-soporte" aria-labelledby="s-soporte" hidden>
-      <p>Versión para el navegador, con la misma base de problemas y soluciones que el original en Python.</p>
-      <div id="charla" class="charla" aria-live="polite"></div>
-      <div id="opciones" class="opciones"></div>
+      <p>El asistente solicita nombre y sector, que pueden ser ficticios. Los casos quedan en la sección Tickets, donde se pueden asignar y cerrar. Esta demostración reproduce las reglas en JavaScript; no ejecuta Python.</p>
+      <iframe data-src="soporte/index.html" title="Demostración de la mesa de ayuda"></iframe>
+      <p class="solo-celu"><a class="boton" href="soporte/index.html" target="_blank" rel="noopener">Abrir la mesa de ayuda</a></p>
+      <p class="solo-compu"><a class="enlace" href="soporte/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></p>
     </div>
   </div>
 </section>
@@ -183,7 +189,6 @@
   </div>
 </footer>
 
-<script src="problemas.js"></script>
 <script src="pagina.js"></script>
 </body>
 </html>

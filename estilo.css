@@ -71,20 +71,18 @@ a { color: var(--claro); }
 .dos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .espejo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .espejo .capturas { order: -1; }
-.parejo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .capturas { position: relative; padding: 0 0 12% 0; }
 .capturas.sola { padding: 0; }
 .capturas img { border-radius: 6px; border: 1px solid #343974; }
 .capturas .celu { position: absolute; width: 23%; right: 5%; bottom: 0; border: 4px solid #343974; border-radius: 14px; }
-.otros ul { list-style: none; margin: 0; padding: 0; }
-.otros li { margin-bottom: 1.25rem; }
+.otros ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
 .otros a { font-weight: 650; text-decoration-color: var(--calco); text-decoration-thickness: 2px; text-underline-offset: .3em; }
 
 /* Comprobante de ejemplo y resultado del control */
 .caso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem clamp(1.5rem, 5vw, 5rem); margin: 2.5rem 0; align-items: center; }
 .caso-elegir { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; }
-.caso-elegir button, .opciones button { font: inherit; font-size: 1.0625rem; font-weight: 600; color: var(--claro); background: none; border: 1.5px solid #6a72cf; border-radius: 3px; padding: .5rem 1rem; cursor: pointer; text-align: left; }
-.caso-elegir button:hover, .opciones button:hover { background: var(--carbon); }
+.caso-elegir button { font: inherit; font-size: 1.0625rem; font-weight: 600; color: var(--claro); background: none; border: 1.5px solid #6a72cf; border-radius: 3px; padding: .5rem 1rem; cursor: pointer; text-align: left; }
+.caso-elegir button:hover:hover { background: var(--carbon); }
 .caso-elegir button[aria-pressed=true] { background: var(--claro); border-color: var(--claro); color: var(--tinta); }
 .documento { min-height: 26rem; display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); padding: clamp(1.25rem, 3vw, 2.25rem); font-size: 1rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .doc-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1.5px solid var(--tinta); }
@@ -131,19 +129,13 @@ a { color: var(--claro); }
 .lista b { display: block; color: var(--claro); }
 .lista .vacia { background: none; padding: 0; color: var(--suave); }
 
-.charla { max-width: 44rem; max-height: 30rem; overflow-y: auto; margin: 1.25rem 0; }
-.charla div { background: #242858; padding: .75rem 1rem; margin: 0 3rem .6rem 0; border-radius: 3px; }
-.charla .yo { background: var(--papel); color: var(--tinta); margin: 0 0 .6rem auto; width: fit-content; max-width: 85%; }
-.charla ol { margin: .5rem 0 0; padding-left: 1.35rem; }
-.opciones { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 44rem; }
-
 .pie { padding: 2.5rem 0; color: var(--suave); }
 .pie p { margin: 0; }
 
 @media (max-width: 52rem) {
   body { font-size: 1.0625rem; }
   .espejo .capturas { order: 0; }
-  .dos, .parejo, .espejo, .caso, .planilla { grid-template-columns: minmax(0, 1fr); }
+  .dos, .espejo, .caso, .planilla { grid-template-columns: minmax(0, 1fr); }
   .documento { min-height: 0; }
   /* en pantallas chicas las hojas se ven solo detrás del nombre, para dejar lugar al texto */
   .hoja { padding-top: 2.5rem; }
