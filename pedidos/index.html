@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos y despacho</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Pedidos y despacho</h1>
+    <nav id="menu" aria-label="Secciones">
+      <a href="#pedidos">Pedidos</a>
+      <a href="#repartos">Repartos</a>
+      <a href="#productos">Productos</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#reportes">Reportes</a>
+    </nav>
+  </header>
+
+  <p id="avisoDemo" class="demo" hidden>
+    <span>Demo: funciona en la memoria de esta pestaña y no guarda nada. Al recargar, empieza de cero.</span>
+    <button type="button" id="cargarEjemplo">Cargar ejemplo</button>
+  </p>
+
+  <main id="contenido"></main>
+  <div id="mensaje" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

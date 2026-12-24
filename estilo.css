@@ -65,6 +65,10 @@ a { color: var(--carbon); }
 .parejo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .capturas { position: relative; padding: 0 0 12% 0; }
 .capturas img { border-radius: 6px; }
+.capturas.sola { padding: 0; }
+.capturas.sola img { border: 1px solid #c9cbe0; }
+.espejo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.espejo .capturas { order: -1; }
 .capturas .celu { position: absolute; width: 23%; right: 5%; bottom: 0; border: 4px solid var(--blanco); border-radius: 14px; }
 .otros ul { list-style: none; margin: 0; padding: 0; }
 .otros li { margin-bottom: 1.25rem; }
@@ -122,9 +126,10 @@ a { color: var(--carbon); }
 
 @media (max-width: 52rem) {
   body { font-size: 1.0625rem; }
-  .dos, .parejo, .caso, .planilla { grid-template-columns: minmax(0, 1fr); }
+  .espejo .capturas { order: 0; }
+  .dos, .parejo, .espejo, .caso, .planilla { grid-template-columns: minmax(0, 1fr); }
   .presentacion { max-width: none; margin-top: 2rem; }
-  .solapas button { padding: .7rem clamp(.4rem, 2.6vw, .8rem); font-size: clamp(.95rem, 4.2vw, 1.0625rem); }
+  .solapas button { padding: .7rem .8rem; }
   /* en pantallas chicas las hojas se cortan en horizontal, para dejar lugar al texto */
   .hoja { padding-top: 2.5rem; }
   .hoja-1 { clip-path: none; padding: 0; background: none; animation: none; }
@@ -135,5 +140,7 @@ a { color: var(--carbon); }
 @media (max-width: 44rem) {
   .mesa iframe, .solo-compu { display: none; }
   .solo-celu { display: block; margin: 0; }
+  .solapas { display: grid; grid-template-columns: 1fr 1fr; }
+  .solapas button { border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

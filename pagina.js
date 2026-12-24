@@ -41,9 +41,9 @@ mostrarCaso('mancha');
 // ---------- Solapas ----------
 const solapas = [...document.querySelectorAll('[role=tab]')];
 const chica = matchMedia('(max-width: 44rem)');
-function cargarMarco() { // la app se carga recién cuando hace falta
-  const m = $('#marco');
-  if (!chica.matches && !m.getAttribute('src')) m.src = 'lavadero/index.html';
+function cargarMarco() { // cada app se carga recién cuando se abre su solapa
+  const m = $('.mesa:not([hidden]) iframe');
+  if (m && !chica.matches && !m.getAttribute('src')) m.src = m.dataset.src;
 }
 function abrir(nombre, foco) {
   solapas.forEach(s => {
@@ -53,7 +53,7 @@ function abrir(nombre, foco) {
     $('#' + s.getAttribute('aria-controls')).hidden = !si;
     if (si && foco) s.focus();
   });
-  if (nombre === 'lavadero') cargarMarco();
+  cargarMarco();
 }
 solapas.forEach((s, i) => {
   s.addEventListener('click', () => abrir(s.id.slice(2)));
@@ -64,9 +64,9 @@ solapas.forEach((s, i) => {
 });
 document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', () => abrir(a.dataset.abrir)));
 new IntersectionObserver((v, o) => {
-  if (v[0].isIntersecting) { o.disconnect(); if (!$('#p-lavadero').hidden) cargarMarco(); }
+  if (v[0].isIntersecting) { o.disconnect(); cargarMarco(); }
 }, { rootMargin: '400px' }).observe($('#probar'));
-chica.addEventListener('change', () => { if (!$('#p-lavadero').hidden) cargarMarco(); });
+chica.addEventListener('change', cargarMarco);
 
 // ---------- Prueba de comprobantes ----------
 let comprobantes = [];
