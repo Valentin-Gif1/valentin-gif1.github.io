@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentín Carbone: proyectos de programación</title>
+<meta name="description" content="Proyectos de Valentín Carbone, estudiante de programación en la UTN. Se pueden probar desde la página, sin registrarse.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Valentín Carbone: proyectos de programación">
+<meta property="og:description" content="Turnos y cobros para un lavadero, control de facturas y soporte técnico. Se prueban desde la página.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#proyectos">Ir a los proyectos</a>
+
+<header class="talonario">
+  <div class="hoja hoja-3" aria-hidden="true"><p class="nombre"><span>Valentín</span><span>Carbone</span></p></div>
+  <div class="hoja hoja-2" aria-hidden="true"><p class="nombre"><span>Valentín</span><span>Carbone</span></p></div>
+  <div class="hoja hoja-1">
+    <h1 class="nombre"><span>Valentín</span> <span>Carbone</span></h1>
+    <div class="presentacion">
+      <p>Estudio programación en la UTN y hago sistemas para negocios chicos: turnos, cobros, facturas y soporte.</p>
+      <p class="acciones">
+        <a class="boton" href="#probar">Probar los proyectos</a>
+        <a class="enlace" href="https://github.com/Valentin-Gif1">Ver mi GitHub</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="proyectos">
+
+<section class="pliego blanco" aria-labelledby="t-lavadero">
+  <div class="ancho dos">
+    <div class="texto">
+      <h2 id="t-lavadero">Turnos y cobros para un lavadero de autos</h2>
+      <p>RR Detail es la app con la que un lavadero lleva su agenda, sus precios y la caja. Anda en la compu y en el celular, y sigue funcionando si se corta internet.</p>
+      <p>Cada cobro guarda los precios del momento: si después cambia la lista, los trabajos ya cobrados no se modifican.</p>
+      <p class="hecho">JavaScript, HTML y CSS sin frameworks. Firebase para el ingreso y la sincronización.</p>
+      <p class="acciones">
+        <a class="boton" href="#probar" data-abrir="lavadero">Probar el lavadero</a>
+        <a class="enlace" href="https://github.com/Valentin-Gif1/rr-detail">Ver el código</a>
+      </p>
+    </div>
+    <div class="capturas">
+      <img src="img/panel-pc.webp" width="1280" height="800" alt="Panel de RR Detail en la compu, con los turnos y la caja del día. Los datos son inventados.">
+      <img class="celu" src="img/turnos-celular.webp" width="520" height="1125" alt="La lista de turnos en el celular.">
+    </div>
+  </div>
+</section>
+
+<section class="pliego rosa" aria-labelledby="t-pymes">
+  <div class="ancho">
+    <div class="texto">
+      <h2 id="t-pymes">Facturas y recibos que se controlan antes de sumarse</h2>
+      <p>El dueño de un negocio sube fotos y PDF. Claude, una inteligencia artificial, los lee y arma un Excel con lo que hay que cobrar y pagar. Lo dudoso no se suma: queda a confirmar, con una pregunta concreta.</p>
+    </div>
+    <div class="caso">
+      <div class="caso-elegir" role="group" aria-label="Elegí un comprobante">
+        <button type="button" data-caso="mancha" aria-pressed="true">Un recibo manchado</button>
+        <button type="button" data-caso="suma" aria-pressed="false">Una factura que no suma</button>
+        <button type="button" data-caso="repetida" aria-pressed="false">Una factura repetida</button>
+      </div>
+      <img id="caso-foto" src="img/recibo-manchado.webp" width="1000" height="755" alt="">
+      <div id="caso-texto" aria-live="polite"></div>
+    </div>
+    <p class="hecho">Está en prueba. El Excel y los controles funcionan con comprobantes inventados; falta probarlo con fotos reales y automatizar el envío semanal.</p>
+    <p class="acciones">
+      <a class="boton" href="#probar" data-abrir="comprobantes">Probar los controles</a>
+      <a class="enlace" href="archivos/demo-plan-orden.xlsx" download>Descargar el Excel de ejemplo</a>
+    </p>
+  </div>
+</section>
+
+<section class="pliego amarillo" aria-labelledby="t-soporte">
+  <div class="ancho dos parejo">
+    <div class="texto">
+      <h2 id="t-soporte">Un bot que atiende el primer pedido de soporte</h2>
+      <p>Pregunta qué falla, da los pasos para resolverlo y, si no alcanza, abre un ticket para un técnico. Lo hice para Organización Empresarial, en la UTN, junto con los diagramas del proceso antes y después del bot.</p>
+      <p class="hecho">Python, con los problemas y los tickets en archivos CSV.</p>
+      <p class="acciones">
+        <a class="boton" href="#probar" data-abrir="soporte">Probar el bot</a>
+        <a class="enlace" href="https://github.com/Valentin-Gif1/TPI-Organizacion-Empresarial-UTN">Ver el código</a>
+      </p>
+    </div>
+    <div class="texto otros">
+      <h3>Otros trabajos de la facultad</h3>
+      <ul>
+        <li><a href="https://github.com/Valentin-Gif1/Analisis-Ventas-TUP">Análisis de ventas</a><br>Totales, producto más vendido y gráfico por mes, con Python y pandas.</li>
+        <li><a href="https://github.com/MateoPisanoDiFilippo/Trabajo-Practico-Integrador-Obligatorio.-Programaci-n-I.-UTN">Gestión de países</a><br>Alta, búsqueda, filtros y estadísticas por consola. Hecho en equipo, en Python.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="carbonico" id="probar" aria-labelledby="t-probar">
+  <div class="ancho">
+    <h2 id="t-probar">Probalos con lo que quieras</h2>
+    <p class="bajada">Empiezan vacíos y nada se guarda ni se envía. Cuando recargás o cerrás la página, se borra todo.</p>
+
+    <div class="solapas" role="tablist" aria-label="Proyectos para probar">
+      <button role="tab" id="s-lavadero" aria-controls="p-lavadero" aria-selected="true">Lavadero</button>
+      <button role="tab" id="s-comprobantes" aria-controls="p-comprobantes" aria-selected="false" tabindex="-1">Comprobantes</button>
+      <button role="tab" id="s-soporte" aria-controls="p-soporte" aria-selected="false" tabindex="-1">Soporte</button>
+    </div>
+
+    <div class="mesa" role="tabpanel" id="p-lavadero" aria-labelledby="s-lavadero">
+      <p>Cargá un turno, después tocá Cobrar y armá el ticket. Los precios de la lista son de ejemplo y los podés cambiar.</p>
+      <iframe id="marco" title="Prueba de la app del lavadero"></iframe>
+      <p class="solo-celu"><a class="boton" href="lavadero/index.html" target="_blank" rel="noopener">Abrir la app del lavadero</a></p>
+      <p class="solo-compu"><a class="enlace" href="lavadero/index.html" target="_blank" rel="noopener">Abrirla en otra pestaña, vacía</a></p>
+    </div>
+
+    <div class="mesa" role="tabpanel" id="p-comprobantes" aria-labelledby="s-comprobantes" hidden>
+      <p>Acá escribís los datos a mano, porque la lectura de fotos no está en esta prueba. Los controles son los mismos: probá con un total que no cierre, sin importe o con la misma factura dos veces.</p>
+      <div class="planilla">
+        <form id="f-comp" autocomplete="off" novalidate>
+          <label>Tipo
+            <select name="tipo"><option value="venta">Factura a un cliente</option><option value="compra">Factura de un proveedor</option></select>
+          </label>
+          <label>Cliente o proveedor <input name="quien" maxlength="60"></label>
+          <label>Número de factura <input name="numero" maxlength="30"></label>
+          <label>Neto <input name="neto" inputmode="decimal" maxlength="15"></label>
+          <label>IVA <input name="iva" inputmode="decimal" maxlength="15"></label>
+          <label>Total impreso <input name="total" inputmode="decimal" maxlength="15"></label>
+          <p id="f-aviso" class="aviso" role="alert"></p>
+          <button class="boton" type="submit">Cargar comprobante</button>
+        </form>
+        <div>
+          <dl class="totales" aria-live="polite">
+            <div><dt>Por cobrar</dt><dd id="t-cobrar">$ 0</dd></div>
+            <div><dt>Por pagar</dt><dd id="t-pagar">$ 0</dd></div>
+          </dl>
+          <ul id="lista-comp" class="lista"></ul>
+          <button type="button" class="enlace" id="vaciar" hidden>Vaciar la lista</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mesa" role="tabpanel" id="p-soporte" aria-labelledby="s-soporte" hidden>
+      <p>Es una versión para el navegador, con los mismos problemas y respuestas que el original en Python.</p>
+      <div id="charla" class="charla" aria-live="polite"></div>
+      <div id="opciones" class="opciones"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p>Valentín Carbone. Mis repositorios están en <a href="https://github.com/Valentin-Gif1">GitHub</a>.</p>
+  </div>
+</footer>
+
+<script src="problemas.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

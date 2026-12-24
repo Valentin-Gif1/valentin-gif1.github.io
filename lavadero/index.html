@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>RR Detail – Gestión</title>
+<link rel="icon" id="favicon" href="data:,">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RR Detail">
+<style>
+  :root {
+    --bg: #060607;
+    --s1: #0f0f11;
+    --s2: #161619;
+    --s3: #202025;
+    --bd: #2a2a30;
+    --or: #ff7a00;
+    --or2: #ffa033;
+    --tx: #f4f4f5;
+    --mu: #9a9aa3;
+    --ok: #22c55e;
+    --warn: #facc15;
+    --danger: #ef4444;
+    --radius: 16px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(900px 400px at 100% -10%, rgba(255,122,0,.10), transparent 60%);
+    background-attachment: fixed;
+    color: var(--tx);
+    min-height: 100vh;
+  }
+  button { font-family: inherit; }
+  a { color: var(--or2); }
+
+  /* ---------- Layout ---------- */
+  .app { display: block; }
+  .sidebar { display: none; }
+  .main { padding: 0 14px 96px; max-width: 1100px; margin: 0 auto; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: calc(12px + env(safe-area-inset-top)) 0 12px;
+    background: linear-gradient(180deg, var(--bg) 70%, rgba(6,6,7,0));
+    backdrop-filter: blur(6px);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .topbar h2 { margin: 0; font-size: 1.25rem; letter-spacing: .3px; }
+
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: rgba(12,12,14,.96);
+    border-top: 1px solid var(--bd);
+    backdrop-filter: blur(10px);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-btn {
+    border: none; background: none; color: var(--mu); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 9px 4px; font-size: .72rem; font-weight: 600;
+  }
+  .nav-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-btn.active { color: var(--or); }
+
+  @media (min-width: 900px) {
+    .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar {
+      display: flex; flex-direction: column; gap: 22px;
+      position: sticky; top: 0; height: 100vh;
+      background: linear-gradient(180deg, #0c0c0e, #050506);
+      border-right: 1px solid var(--bd);
+      padding: 26px 16px;
+    }
+    .bottom-nav { display: none; }
+    .main { padding: 0 28px 40px; width: 100%; }
+    .topbar-left .logo.mini { display: none; }
+    .topbar { padding: calc(22px + env(safe-area-inset-top)) 0 14px; }
+    .topbar h2 { font-size: 1.6rem; }
+  }
+  .brand { text-align: center; padding-bottom: 20px; border-bottom: 1px solid var(--bd); }
+  .brand .logo { width: 120px; height: 120px; margin: 0 auto 12px; }
+  .brand strong { display: block; font-size: 1.2rem; letter-spacing: 1px; }
+  .brand small { color: var(--or2); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; }
+  .side-nav { display: flex; flex-direction: column; gap: 6px; }
+  .side-nav .nav-btn {
+    flex-direction: row; gap: 12px; font-size: .98rem; padding: 13px 14px;
+    border-radius: 12px; border-left: 3px solid transparent; justify-content: flex-start;
+  }
+  .side-nav .nav-btn:hover { background: var(--s2); color: var(--tx); }
+  .side-nav .nav-btn.active { background: rgba(255,122,0,.13); border-left-color: var(--or); color: var(--or); }
+  .side-foot { margin-top: auto; color: var(--mu); font-size: .75rem; text-align: center; }
+
+  /* ---------- Logo ---------- */
+  .logo {
+    position: relative; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
+    background: #000;
+    box-shadow: 0 0 0 2px rgba(255,122,0,.55), 0 0 26px rgba(255,122,0,.35);
+  }
+  .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .logo.mini { width: 38px; height: 38px; }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 16px; font-size: .92rem; font-weight: 700;
+    cursor: pointer; color: #111; letter-spacing: .2px;
+    background: linear-gradient(135deg, var(--or2), var(--or));
+    box-shadow: 0 4px 14px rgba(255,122,0,.25);
+    transition: transform .08s, filter .15s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+  .btn.secondary { background: var(--s3); color: var(--tx); box-shadow: none; border: 1px solid var(--bd); }
+  .btn.secondary:hover { border-color: var(--or); }
+  .btn.danger { background: rgba(239,68,68,.15); color: #ff8a8a; box-shadow: none; border: 1px solid rgba(239,68,68,.4); }
+  .btn.danger:hover { background: rgba(239,68,68,.3); }
+  .btn.small { padding: 7px 11px; font-size: .82rem; }
+  .btn.big { width: 100%; padding: 15px; font-size: 1.05rem; border-radius: 12px; }
+  .btn.ghost { background: rgba(255,255,255,.08); color: #fff; box-shadow: none; border: 1px solid rgba(255,255,255,.18); }
+
+  .view { display: none; animation: fade .25s ease; }
+  .view.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: linear-gradient(180deg, var(--s2), var(--s1));
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 0 14px; font-size: 1rem; font-weight: 700;
+  }
+  .card-title span.dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--or); margin-right: 8px; transform: skewX(-20deg); }
+  .muted { color: var(--mu); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    border-radius: 22px; border: 1px solid #3a2a18;
+    padding: 24px 22px; margin-bottom: 18px;
+    background:
+      radial-gradient(circle at 88% 50%, rgba(255,122,0,.40), transparent 52%),
+      linear-gradient(135deg, #17120c 0%, #070708 70%);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,122,0,.05) 22px 24px);
+  }
+  .hero-text { position: relative; z-index: 1; min-width: 0; }
+  .hero-text small { color: var(--or2); text-transform: uppercase; letter-spacing: 2px; font-size: .72rem; font-weight: 700; }
+  .hero-text h1 { margin: 6px 0 4px; font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.1; }
+  .hero-text p { margin: 0 0 16px; color: var(--mu); }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero .logo { width: 110px; height: 110px; position: relative; z-index: 1; }
+  @media (min-width: 700px) { .hero { padding: 30px 36px; } .hero .logo { width: 180px; height: 180px; } }
+
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (min-width: 800px) { .stats { grid-template-columns: repeat(4, 1fr); } .stats.six { grid-template-columns: repeat(3, 1fr); } }
+  .stat {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--s2), var(--s1));
+    border: 1px solid var(--bd); border-radius: var(--radius); padding: 14px;
+  }
+  .stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--or); }
+  .stat.g::before { background: var(--ok); }
+  .stat.y::before { background: var(--warn); }
+  .stat small { color: var(--mu); font-size: .78rem; text-transform: uppercase; letter-spacing: .8px; }
+  .stat b { display: block; font-size: 1.45rem; margin-top: 4px; }
+
+  .two-col { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .two-col { grid-template-columns: 1.3fr 1fr; } }
+
+  /* ---------- Chart ---------- */
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 10px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; min-width: 0; }
+  .bar { width: 100%; max-width: 46px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--or2), #b34f00); min-height: 4px; }
+  .bar.zero { background: var(--s3); }
+  .bar-col small { color: var(--mu); font-size: .68rem; text-transform: capitalize; }
+  .bar-col span { font-size: .68rem; color: var(--tx); white-space: nowrap; }
+
+  /* ---------- Lo más vendido ---------- */
+  .top-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 8px 0; border-bottom: 1px dashed var(--bd); }
+  .top-row:last-child { border-bottom: none; }
+  .top-info { min-width: 0; }
+  .top-info b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-info small { color: var(--mu); }
+  .top-val { color: var(--or2); align-self: center; }
+  .top-bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--s3); overflow: hidden; }
+  .top-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--or), var(--or2)); }
+
+  /* ---------- Listas ---------- */
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border-radius: 12px; background: var(--s3);
+    border-left: 4px solid var(--or); margin-bottom: 8px;
+  }
+  .row .time { min-width: 54px; text-align: center; font-weight: 800; font-size: 1.1rem; color: var(--or2); }
+  .row .info { flex: 1; min-width: 0; }
+  .row .info b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .info small { color: var(--mu); }
+  .row .btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .empty { text-align: center; color: var(--mu); padding: 26px 10px; }
+  /* en celular y en pantallas medianas, los botones del turno bajan a una segunda línea para que se lea el nombre */
+  @media (max-width: 600px), (min-width: 900px) and (max-width: 1400px) {
+    .row:has(.btns) { flex-wrap: wrap; }
+    .row:has(.btns) .info { flex: 1 1 calc(100% - 70px); }
+    .row .btns { flex: 1 1 100%; justify-content: flex-start; align-items: center; padding-left: 66px; }
+  }
+
+  .log-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--bd); font-size: .9rem; }
+  .log-item:last-child { border-bottom: none; }
+  .log-item small { color: var(--mu); min-width: 96px; white-space: nowrap; }
+
+  .badge { padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .3px; display: inline-block; white-space: nowrap; }
+  .st-pendiente { background: rgba(250,204,21,.15); color: var(--warn); border: 1px solid rgba(250,204,21,.4); }
+  .st-en_proceso { background: rgba(255,122,0,.18); color: var(--or2); border: 1px solid rgba(255,122,0,.5); }
+  .st-terminado { background: rgba(34,197,94,.15); color: #4ade80; border: 1px solid rgba(34,197,94,.4); }
+  .st-cancelado { background: rgba(150,150,160,.15); color: #b5b5be; border: 1px solid rgba(150,150,160,.35); }
+  .b-pendiente { border-left-color: var(--warn); }
+  .b-en_proceso { border-left-color: var(--or); }
+  .b-terminado { border-left-color: var(--ok); }
+  .b-cancelado { border-left-color: #6b6b73; opacity: .7; }
+
+  /* ---------- Formularios ---------- */
+  input, select, textarea {
+    font: inherit; padding: 10px 12px; width: 100%;
+    background: #0b0b0d; color: var(--tx);
+    border: 1px solid var(--bd); border-radius: 10px;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--or); box-shadow: 0 0 0 3px rgba(255,122,0,.2); }
+  label { font-size: .75rem; color: var(--mu); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .6px; }
+  .qty-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  select.unit { width: auto; min-width: 0; padding: 10px 6px; }
+
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .filters .wide { grid-column: 1 / -1; }
+  @media (min-width: 800px) { .filters { grid-template-columns: 1fr 1fr 2fr auto; align-items: end; } .filters .wide { grid-column: auto; } }
+  .check { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--tx); text-transform: none; letter-spacing: 0; padding-bottom: 11px; margin: 0; }
+  .check input { width: 18px; height: 18px; accent-color: var(--or); flex: 0 0 auto; }
+
+  /* ---------- Turnos ---------- */
+  .turno {
+    display: grid; grid-template-columns: auto 1fr; gap: 14px;
+    background: linear-gradient(180deg, var(--s2), var(--s1));
+    border: 1px solid var(--bd); border-left: 5px solid var(--or);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  }
+  .turno-time { text-align: center; min-width: 66px; }
+  .turno-time b { font-size: 1.5rem; display: block; color: var(--or2); }
+  .turno-time small { color: var(--mu); }
+  .turno-body h4 { margin: 0 0 6px; font-size: 1.05rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .turno-body p { margin: 3px 0; color: var(--mu); font-size: .9rem; }
+  .turno-body .price { color: var(--tx); font-weight: 800; font-size: 1.05rem; }
+  .turno-foot { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 1px solid var(--bd); padding-top: 12px; }
+  .turno-foot .grp { display: flex; gap: 6px; flex-wrap: wrap; }
+  .estado-sel { width: auto; padding: 7px 10px; font-size: .85rem; }
+  /* iOS hace zoom al enfocar campos con letra < 16px: en celular se fuerza 16px */
+  @media (max-width: 899px) { input, select, textarea, .estado-sel { font-size: 16px; } }
+
+  details.det { margin-top: 6px; font-size: .88rem; }
+  details.det summary { cursor: pointer; color: var(--or2); font-weight: 600; }
+  details.det .drow { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; color: var(--mu); border-bottom: 1px dashed var(--bd); }
+  details.det .drow small { display: block; }
+  details.det .drow.neg { color: #ff8a8a; }
+  details.det .drow.tot { color: var(--tx); font-weight: 800; border-bottom: none; }
+
+  /* ---------- Cobrar (calculadora) ---------- */
+  .seg { display: flex; gap: 6px; background: var(--s1); border: 1px solid var(--bd); border-radius: 12px; padding: 5px; margin-bottom: 14px; }
+  .seg button { flex: 1; border: none; background: none; color: var(--mu); padding: 11px 6px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: .9rem; }
+  .seg button.active { background: linear-gradient(135deg, var(--or2), var(--or)); color: #111; }
+
+  .calc-bar {
+    position: sticky; top: 58px; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: linear-gradient(135deg, #1d130a, #0d0d0f);
+    border: 1px solid #4a3216; border-radius: 14px; padding: 10px 12px; margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.5);
+  }
+  .calc-bar small { color: var(--mu); font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; }
+  .calc-bar b { display: block; font-size: 1.45rem; color: var(--or2); font-variant-numeric: tabular-nums; }
+  .calc-bar .btns { display: flex; gap: 6px; }
+  @media (min-width: 900px) { .calc-bar { display: none; } }
+
+  .calc-grid { display: block; }
+  @media (min-width: 900px) {
+    .calc-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+    .calc-ticket { position: sticky; top: 92px; }
+    /* el total y el botón quedan siempre a la vista; solo la lista de ítems se desplaza */
+    .calc-ticket .ticket { display: flex; flex-direction: column; max-height: calc(100vh - 165px); margin-bottom: 0; }
+    .calc-ticket #ticketLineas { flex: 1 1 auto; min-height: 110px; overflow-y: auto; padding-right: 4px; margin-right: -4px; }
+  }
+  .cat-tools { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 12px; }
+  .cat-title { margin: 14px 0 8px; font-size: .8rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--or2); }
+  .cat:first-child .cat-title { margin-top: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .tile {
+    position: relative; text-align: left; cursor: pointer;
+    background: var(--s3); color: var(--tx);
+    border: 1px solid var(--bd); border-radius: 14px;
+    padding: 12px; min-height: 76px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    transition: transform .08s, border-color .15s;
+  }
+  .tile:hover { border-color: var(--or); }
+  .tile:active { transform: scale(.97); }
+  .tile.on { border-color: var(--or); background: linear-gradient(180deg, rgba(255,122,0,.18), var(--s3)); }
+  .t-name { font-weight: 700; font-size: .95rem; line-height: 1.2; padding-right: 22px; }
+  .t-price { color: var(--or2); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .t-price.none { color: var(--mu); font-weight: 600; font-size: .85rem; }
+  .t-badge {
+    position: absolute; top: 8px; right: 8px; min-width: 22px; height: 22px; padding: 0 6px;
+    border-radius: 11px; background: var(--or); color: #111; font-weight: 800; font-size: .78rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .tile.add-tile { border-style: dashed; background: transparent; justify-content: center; align-items: center; text-align: center; }
+  .tile.add-tile .t-name { padding-right: 0; color: var(--or2); }
+  .pagos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 4px 0 12px; }
+  @media (min-width: 520px) { .pagos { grid-template-columns: repeat(4, 1fr); } }
+  .pagos button { border: 1px solid var(--bd); background: var(--s3); color: var(--tx); padding: 11px 6px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: .88rem; }
+  .pagos button.on { background: linear-gradient(135deg, var(--or2), var(--or)); color: #111; border-color: transparent; }
+  .caja-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--bd); color: var(--mu); font-variant-numeric: tabular-nums; }
+  .caja-row b { color: var(--tx); }
+  .caja-row.tot { border-bottom: none; color: var(--tx); font-weight: 800; }
+  .ticket { border-color: #4a3216; }
+  .turno-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: rgba(255,122,0,.12); border: 1px solid rgba(255,122,0,.4); border-radius: 10px;
+    padding: 8px 10px; margin-bottom: 12px; font-size: .88rem;
+  }
+  .tline { padding: 12px 0; border-bottom: 1px dashed var(--bd); }
+  .tl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tl-head b { min-width: 0; }
+  .icon-btn { border: none; background: rgba(239,68,68,.15); color: #ff8a8a; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
+  .tl-body { display: grid; gap: 8px; }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .stepper input { width: 78px; text-align: center; padding: 9px 6px; }
+  .step-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--bd); background: var(--s3); color: var(--tx); font-size: 1.2rem; font-weight: 700; cursor: pointer; flex: 0 0 auto; }
+  .step-btn:active { transform: scale(.93); }
+  .u-fixed { color: var(--mu); font-size: .9rem; padding: 0 4px; }
+  .tl-price { display: flex; align-items: center; gap: 6px; }
+  .tl-price input { width: 110px; padding: 9px 8px; }
+  .tl-price .x, .tl-price .per { color: var(--mu); font-size: .9rem; white-space: nowrap; }
+  .tl-sub { margin-left: auto; font-weight: 800; color: var(--or2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .disc { margin: 14px 0 6px; }
+  .disc .qty-wrap { max-width: 220px; }
+  .totals { border-top: 2px solid var(--bd); margin: 12px 0 14px; padding-top: 10px; }
+  .trow { display: flex; justify-content: space-between; padding: 4px 0; color: var(--mu); font-variant-numeric: tabular-nums; }
+  .trow.neg { color: #ff8a8a; }
+  .trow.total { color: var(--tx); font-weight: 800; align-items: baseline; padding-top: 10px; }
+  .trow.total b { font-size: 2rem; color: var(--or2); }
+
+  .hint { color: var(--mu); font-size: .85rem; margin: 0 0 14px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .toolbar strong { font-size: 1.05rem; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sec-head h3 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; }
+  .sec-head h3::before { content: ""; width: 9px; height: 20px; background: var(--or); margin-right: 10px; transform: skewX(-20deg); border-radius: 2px; }
+  .sec-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pitem { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 0; border-top: 1px solid var(--bd); align-items: end; }
+  .pitem .f-name { grid-column: 1 / -1; }
+  @media (min-width: 760px) {
+    .pitem { grid-template-columns: 2fr 1.2fr auto; }
+    .pitem .f-name { grid-column: auto; }
+  }
+
+  /* ---------- Historial ---------- */
+  .hist-sum { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; color: var(--mu); font-size: .9rem; }
+  .hist-sum b { color: var(--tx); }
+
+  /* ---------- Dialog ---------- */
+  dialog { border: 1px solid var(--bd); border-radius: 20px; padding: 0; width: min(560px, 94vw); max-height: 92vh; background: var(--s1); color: var(--tx); }
+  dialog::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(3px); }
+  .dlg { padding: 20px; }
+  .dlg h2 { margin: 0 0 14px; font-size: 1.25rem; }
+  .dlg h2::after { content: ""; display: block; width: 46px; height: 4px; background: var(--or); margin-top: 8px; border-radius: 2px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .asg-lista { max-height: 38vh; overflow: auto; margin: 8px 0; }
+  .asg-row { display: flex; align-items: center; gap: 10px; background: var(--s3); border: 1px solid var(--bd); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--tx); }
+  .asg-row input { width: 18px; height: 18px; accent-color: var(--or); flex: 0 0 auto; }
+  .asg-row:has(input:checked) { border-color: var(--or); background: rgba(255,122,0,.12); }
+  .asg-row .info { flex: 1; min-width: 0; }
+  .asg-row small { color: var(--mu); display: block; }
+
+  /* ---------- Login y estado de sincronización ---------- */
+  .login {
+    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(700px 400px at 50% 0%, rgba(255,122,0,.18), transparent 60%), var(--bg);
+  }
+  .login[hidden] { display: none; }
+  .login-box { width: min(380px, 100%); display: grid; gap: 12px; text-align: center; background: linear-gradient(180deg, var(--s2), var(--s1)); border: 1px solid var(--bd); border-radius: 20px; padding: 26px 20px; }
+  .login-box .logo { width: 96px; height: 96px; margin: 0 auto 4px; }
+  .login-box h2, .login-box p { margin: 0; }
+  .login-box > div { text-align: left; }
+  .login-msg { min-height: 1.2em; color: #ff8a8a; font-size: .9rem; }
+  .login-msg.ok { color: #4ade80; }
+  .link-btn { background: none; border: none; color: var(--or2); cursor: pointer; font-size: .9rem; padding: 6px; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; color: var(--mu); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--bd); background: var(--s1); white-space: nowrap; }
+  .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--mu); flex: 0 0 auto; }
+  .sync.ok i { background: var(--ok); }
+  .sync.warn i { background: var(--warn); }
+  .sync.off i { background: #6b6b73; }
+  .sync.wait i { background: var(--or); animation: pulso .9s infinite alternate; }
+  @keyframes pulso { from { opacity: .3; } to { opacity: 1; } }
+  @media (max-width: 480px) { .sync span { display: none; } .sync { padding: 8px; } }
+
+  .demo-aviso { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--s1); border: 1px solid var(--bd); border-left: 4px solid var(--or); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; color: var(--mu); font-size: .88rem; }
+  .demo-aviso[hidden] { display: none; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%);
+    background: var(--or); color: #111; font-weight: 700;
+    padding: 11px 20px; border-radius: 10px; font-size: .9rem; max-width: 92vw; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 80;
+  }
+  .toast.show { opacity: 1; }
+  @media (min-width: 900px) { .toast { bottom: 30px; } }
+</style>
+</head>
+<body>
+<noscript><div style="padding:28px;text-align:center;color:#ffa033;font-family:system-ui,sans-serif;font-size:1.1rem">Esta aplicación necesita JavaScript.<br>Abrila directamente en Chrome o Safari (no desde una vista previa de archivos).</div></noscript>
+
+<div class="app">
+  <!-- ========== Sidebar (PC) ========== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><img class="js-logo" alt="Logo"></div>
+      <strong class="js-brand-name">RR Detail</strong>
+      <small class="js-brand-slogan">Cuidamos cada detalle</small>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">Sistema de gestión</div>
+  </aside>
+
+  <!-- ========== Contenido ========== -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="logo mini"><img class="js-logo" alt="Logo"></div>
+        <h2 id="pageTitle">Panel</h2>
+      </div>
+      <div class="topbar-right">
+        <span class="sync wait" id="syncState" title="Conectando…"><i></i><span>Conectando…</span></span>
+        <button class="btn" id="btnNuevoTurno">+ Nuevo turno</button>
+      </div>
+    </div>
+
+    <div class="demo-aviso">
+      <span>Cargá lo que quieras. No se guarda: al recargar o cerrar la página se borra todo.</span>
+      <button class="btn secondary small" id="demoReset">Vaciar</button>
+    </div>
+
+    <!-- ===== PANEL ===== -->
+    <section class="view active" id="view-panel">
+      <div class="hero">
+        <div class="hero-text">
+          <small id="heroSaludo">Bienvenido</small>
+          <h1 class="js-hero-name">RR Detail</h1>
+          <p id="heroFecha"></p>
+          <div class="hero-actions">
+            <button class="btn" id="heroNuevo">+ Nuevo turno</button>
+            <button class="btn ghost" id="heroCobrar">Calcular cobro</button>
+            <button class="btn ghost" id="heroHoy">Turnos de hoy</button>
+          </div>
+        </div>
+        <div class="logo"><img class="js-logo" alt="Logo RR Detail"></div>
+      </div>
+
+      <div class="stats six" id="panelStats"></div>
+
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <h3 class="card-title"><span><span class="dot"></span>Turnos de hoy pendientes</span></h3>
+            <div id="panelProximos"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span><span class="dot"></span>Facturación últimos 7 días</span></h3>
+            <div class="chart" id="chart"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 class="card-title"><span><span class="dot"></span>Caja de hoy</span></h3>
+            <div id="panelCaja"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span><span class="dot"></span>Lo más vendido del mes</span></h3>
+            <div id="panelTop"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title"><span><span class="dot"></span>Actividad reciente</span>
+              <button class="btn secondary small" id="verHistorial">Ver todo</button></h3>
+            <div id="panelActividad"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TURNOS ===== -->
+    <section class="view" id="view-turnos">
+      <div class="stats" id="turnosStats"></div>
+      <div class="card">
+        <div class="filters">
+          <div><label for="fFecha">Fecha</label><input type="date" id="fFecha"></div>
+          <div><label for="fEstado">Estado</label>
+            <select id="fEstado">
+              <option value="">Todos</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="en_proceso">En proceso</option>
+              <option value="terminado">Terminado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+          <div class="wide"><label for="fBuscar">Buscar</label><input type="search" id="fBuscar" placeholder="Cliente, patente, vehículo... (busca en todos los días)"></div>
+          <label class="check wide"><input type="checkbox" id="fTodos"> Todos los días</label>
+        </div>
+      </div>
+      <div id="listaTurnos"></div>
+    </section>
+
+    <!-- ===== COBRAR ===== -->
+    <section class="view" id="view-cobrar">
+      <div class="seg" id="cobroTabs">
+        <button data-c="calc" class="active">Calculadora</button>
+        <button data-c="precios">Lista de precios</button>
+      </div>
+
+      <div id="cobro-calc">
+        <div class="calc-bar">
+          <div><small>Total a cobrar</small><b id="barTotal">$ 0,00</b></div>
+          <div class="btns">
+            <button class="btn secondary small" data-action="ver-ticket">Ver ticket</button>
+            <button class="btn small" data-action="asignar">Asignar</button>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-catalog">
+            <div class="card">
+              <div class="cat-tools">
+                <input type="search" id="cSearch" placeholder="Buscar servicio o producto...">
+                <button class="btn secondary" id="btnManual">+ Manual</button>
+              </div>
+              <div id="catalogo"></div>
+            </div>
+          </div>
+
+          <div class="calc-ticket" id="calcTicket">
+            <div class="card ticket">
+              <h3 class="card-title"><span><span class="dot"></span>Ticket</span>
+                <button class="btn secondary small" id="btnLimpiar">Limpiar</button></h3>
+              <div id="ticketTurno"></div>
+              <div id="ticketLineas"></div>
+              <div class="disc">
+                <label for="descValor">Descuento</label>
+                <div class="qty-wrap">
+                  <input type="number" id="descValor" min="0" step="any" inputmode="decimal" placeholder="0">
+                  <select class="unit" id="descTipo"><option value="%">%</option><option value="$">$</option></select>
+                </div>
+              </div>
+              <div class="totals" id="ticketTotales"></div>
+              <button class="btn big" id="btnAsignar" data-action="asignar">Asignar a un turno</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cobro-precios" hidden>
+        <div class="toolbar">
+          <strong>Lista de precios</strong>
+          <button class="btn" id="btnNuevaCat">+ Nueva categoría</button>
+        </div>
+        <p class="hint">Cargá acá lo que cobrás (mano de obra, servicios, productos). Cuando cambie un precio, lo editás y listo: se usa en los cobros nuevos. Los turnos ya cobrados no se modifican.</p>
+        <div id="precios"></div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORIAL ===== -->
+    <section class="view" id="view-historial">
+      <div class="seg" id="histTabs">
+        <button data-h="turnos" class="active">Turnos</button>
+        <button data-h="actividad">Actividad</button>
+        <button data-h="datos">Datos</button>
+      </div>
+      <div class="card" id="histFiltros">
+        <div class="filters">
+          <div><label for="hMes">Mes</label><input type="month" id="hMes"></div>
+          <div><label for="hEstado">Estado</label>
+            <select id="hEstado">
+              <option value="">Todos</option>
+              <option value="terminado">Terminados</option>
+              <option value="cancelado">Cancelados</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="en_proceso">En proceso</option>
+            </select>
+          </div>
+          <div class="wide"><label for="hBuscar">Buscar</label><input type="search" id="hBuscar" placeholder="Cliente, patente, vehículo..."></div>
+        </div>
+      </div>
+      <div id="histLista"></div>
+    </section>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+
+<!-- Diálogo turno -->
+<dialog id="dlgTurno">
+  <form method="dialog" id="formTurno" class="dlg">
+    <h2 id="dlgTitulo">Nuevo turno</h2>
+    <div class="form-grid">
+      <div class="full"><label for="tCliente">Cliente *</label><input id="tCliente" required maxlength="80"></div>
+      <div><label for="tTelefono">Teléfono</label><input id="tTelefono" type="tel" maxlength="30"></div>
+      <div><label for="tPatente">Patente</label><input id="tPatente" maxlength="12" style="text-transform:uppercase"></div>
+      <div class="full"><label for="tVehiculo">Vehículo</label><input id="tVehiculo" maxlength="60" placeholder="Ej: Fiat Cronos gris"></div>
+      <div class="full"><label for="tServicio">Servicio</label>
+        <input id="tServicio" list="serviciosList" maxlength="80" placeholder="Ej: Lavado completo">
+        <datalist id="serviciosList">
+          <option value="Lavado exterior"><option value="Lavado completo"><option value="Lavado + encerado">
+          <option value="Limpieza de tapizados"><option value="Lavado de motor"><option value="Pulido"><option value="Detailing completo">
+        </datalist>
+      </div>
+      <div><label for="tFecha">Fecha *</label><input id="tFecha" type="date" required></div>
+      <div><label for="tHora">Hora *</label><input id="tHora" type="time" required></div>
+      <div><label for="tPrecio">Precio ($)</label><input id="tPrecio" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div><label for="tEstado">Estado</label>
+        <select id="tEstado">
+          <option value="pendiente">Pendiente</option>
+          <option value="en_proceso">En proceso</option>
+          <option value="terminado">Terminado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="full"><label for="tPago">Medio de pago</label><select id="tPago"></select></div>
+      <div class="full"><label for="tNotas">Notas</label><textarea id="tNotas" rows="2" maxlength="300"></textarea></div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn secondary" id="btnCancelarTurno">Cancelar</button>
+      <button type="submit" class="btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo: asignar el cobro a un turno -->
+<dialog id="dlgAsignar">
+  <form method="dialog" id="formAsignar" class="dlg">
+    <h2>Asignar a un turno</h2>
+    <p class="muted" id="asgResumen" style="margin:0 0 8px"></p>
+    <label>Medio de pago</label>
+    <div class="pagos" id="asgPagos"></div>
+    <label class="check" style="padding-bottom:4px"><input type="checkbox" id="asgTodos"> Mostrar turnos de todos los días</label>
+    <div class="asg-lista" id="asgLista"></div>
+    <label class="check" style="margin-top:8px"><input type="checkbox" id="asgTerminar" checked> Marcar el turno como terminado (suma a la facturación)</label>
+    <div class="dlg-actions">
+      <button type="button" class="btn secondary" id="asgNuevo">+ Turno nuevo</button>
+      <button type="button" class="btn secondary" id="asgCancel">Cancelar</button>
+      <button type="submit" class="btn">Guardar cobro</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo: ítem manual -->
+<dialog id="dlgManual">
+  <form method="dialog" id="formManual" class="dlg">
+    <h2 id="mTitulo">Ítem manual</h2>
+    <div class="form-grid">
+      <div class="full"><label for="mNombre">Descripción *</label><input id="mNombre" required maxlength="80" placeholder="Ej: Recargo por barro"></div>
+      <div><label for="mCant">Cantidad</label><input id="mCant" type="number" min="0" step="any" inputmode="decimal" value="1"></div>
+      <div><label for="mPrecio">Precio ($)</label><input id="mPrecio" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div class="full"><label for="mUnidad">Precio por</label><select id="mUnidad"></select></div>
+      <label class="check full" style="padding:2px 0 0"><input type="checkbox" id="mGuardar"> Guardar también en la lista de precios</label>
+      <div class="full" id="mCatWrap"><label for="mCat">Sección</label><select id="mCat"></select></div>
+      <div class="full" id="mNuevaCatWrap"><label for="mNuevaCat">Nombre de la nueva sección</label><input id="mNuevaCat" maxlength="60" placeholder="Ej: Motos, Camionetas, Extras"></div>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn secondary" id="mCancel">Cancelar</button>
+      <button type="submit" class="btn">Agregar al ticket</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Diálogo genérico (reemplaza prompt/confirm) -->
+<dialog id="dlgAsk">
+  <form method="dialog" class="dlg" id="formAsk">
+    <h2 id="askTitle"></h2>
+    <p id="askMsg" class="muted" style="margin:0 0 12px;white-space:pre-line"></p>
+    <input id="askInput" maxlength="80" autocomplete="off">
+    <div class="dlg-actions">
+      <button type="button" class="btn secondary" id="askNo">Cancelar</button>
+      <button type="submit" class="btn" id="askYes">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<!-- Inicio de sesión (sincronización) -->
+<script>
+(() => {
+  'use strict';
+
+  // Versión de prueba: todo vive en memoria, sin almacenamiento ni conexión
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+  const money = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(n || 0);
+  const moneyC = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n || 0);
+  const moneyShort = n => n >= 1000 ? '$' + new Intl.NumberFormat('es-AR', { notation: 'compact', maximumFractionDigits: 1 }).format(n).replace(/\s/g, '') : '$' + Math.round(n);
+  const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+  const round2 = n => Math.round(n * 100) / 100;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dateStr = d => d.toLocaleDateString('sv-SE'); // yyyy-mm-dd en hora local
+  const todayStr = () => dateStr(new Date());
+  const fmtFecha = f => { if (!f) return ''; const [y, m, d] = f.split('-'); return `${d}/${m}/${y}`; };
+  const ESTADOS = { pendiente: 'Pendiente', en_proceso: 'En proceso', terminado: 'Terminado', cancelado: 'Cancelado' };
+  const PAGOS = { efectivo: 'Efectivo', transferencia: 'Transferencia', mp: 'Mercado Pago', tarjeta: 'Tarjeta' };
+  const pagoTxt = k => PAGOS[k] || 'Sin especificar';
+  const PAGO_KEYS = [...Object.keys(PAGOS), '']; // '' = cobros sin medio cargado
+  function porPago(arr) { const r = {}; arr.forEach(t => { const k = t.pago || ''; r[k] = (r[k] || 0) + (t.precio || 0); }); return r; }
+  const NEXT = { pendiente: { label: 'Iniciar', to: 'en_proceso' }, en_proceso: { label: 'Terminar', to: 'terminado' } };
+
+  const ICON = {
+    panel: '<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+    turnos: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    cobrar: '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01"/></svg>',
+    historial: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+  };
+  const VIEWS = { panel: 'Panel', turnos: 'Turnos', cobrar: 'Cobrar', historial: 'Historial' };
+
+  // ---------- Unidades de medida ----------
+  // f = factor a la unidad base de su familia (min, ml o g) · step = salto de los botones + / −
+  const UNITS = {
+    u:   { label: 'un.', fam: 'u',    f: 1,    step: 1 },
+    h:   { label: 'h',   fam: 't',    f: 60,   step: 1 },
+    min: { label: 'min', fam: 't',    f: 1,    step: 5 },
+    ml:  { label: 'ml',  fam: 'vol',  f: 1,    step: 10 },
+    l:   { label: 'L',   fam: 'vol',  f: 1000, step: 1 },
+    g:   { label: 'g',   fam: 'peso', f: 1,    step: 10 },
+    kg:  { label: 'kg',  fam: 'peso', f: 1000, step: 1 }
+  };
+  const uLabel = k => (UNITS[k] || UNITS.u).label;
+  const unitOpts = (sel, fam, prefix = '') => Object.entries(UNITS)
+    .filter(([k, u]) => !fam || u.fam === fam)
+    .map(([k, u]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${prefix}${u.label}</option>`).join('');
+  // costo = cantidad (en su unidad) pasada a la unidad del precio, por el precio
+  function itemCost(l) {
+    const a = UNITS[l.unidad] || UNITS.u, b = UNITS[l.precioPor] || a;
+    const q = a.fam === b.fam ? l.cantidad * a.f / b.f : l.cantidad;
+    return round2(q * l.precio);
+  }
+
+  // ---------- Marca ----------
+  const BRAND = { nombre: 'RR Detail', slogan: 'Cuidamos cada detalle' };
+  const LOGO_SRC = 'data:image/jpeg;base64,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';
+  function applyBrand() {
+    $$('.js-brand-name, .js-hero-name').forEach(e => e.textContent = BRAND.nombre);
+    $$('.js-brand-slogan').forEach(e => e.textContent = BRAND.slogan);
+    document.title = BRAND.nombre + ' – Gestión';
+    $$('img.js-logo').forEach(img => { img.src = LOGO_SRC; });
+    $('#favicon').href = LOGO_SRC;
+  }
+
+  // ---------- Normalización de datos ----------
+  function normLine(l) {
+    l = l || {};
+    const o = {
+      id: l.id || uid(), itemId: l.itemId || null, nombre: String(l.nombre || ''),
+      cantidad: Math.max(0, num(l.cantidad)), unidad: UNITS[l.unidad] ? l.unidad : 'u',
+      precio: Math.max(0, num(l.precio)), precioPor: UNITS[l.precioPor] ? l.precioPor : null
+    };
+    if (!o.precioPor) o.precioPor = o.unidad;
+    if (UNITS[o.precioPor].fam !== UNITS[o.unidad].fam) o.unidad = o.precioPor;
+    return o;
+  }
+  const emptyTicket = () => ({ lineas: [], desc: { tipo: '%', valor: 0 }, turnoId: null });
+  function normTicket(t) {
+    t = t || {};
+    return {
+      lineas: Array.isArray(t.lineas) ? t.lineas.map(normLine) : [],
+      desc: { tipo: t.desc && t.desc.tipo === '$' ? '$' : '%', valor: Math.max(0, num(t.desc && t.desc.valor)) },
+      turnoId: t.turnoId || null
+    };
+  }
+  function normTurno(t) {
+    t = t && typeof t === 'object' ? t : {};
+    t.id = t.id || uid();
+    ['cliente', 'telefono', 'patente', 'vehiculo', 'servicio', 'fecha', 'hora', 'notas'].forEach(k => { t[k] = String(t[k] ?? ''); });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t.fecha)) t.fecha = todayStr();
+    if (!ESTADOS[t.estado]) t.estado = 'pendiente';
+    if (!PAGOS[t.pago]) t.pago = '';
+    t.precio = Math.max(0, num(t.precio));
+    if (t.detalle && Array.isArray(t.detalle.lineas)) {
+      t.detalle.lineas = t.detalle.lineas.map(normLine);
+      t.detalle.total = num(t.detalle.total);
+      t.detalle.descMonto = num(t.detalle.descMonto);
+    } else delete t.detalle;
+    return t;
+  }
+  const seedItem = (nombre, precio, unidad = 'u') => ({ id: uid(), nombre, precio, unidad });
+  const seedPrecios = () => [
+    { id: uid(), nombre: 'Mano de obra', items: [seedItem('Mano de obra', 12000, 'h')] },
+    { id: uid(), nombre: 'Lavados', items: [seedItem('Lavado exterior', 15000), seedItem('Lavado completo', 25000), seedItem('Lavado + encerado', 38000)] },
+    { id: uid(), nombre: 'Detailing', items: [seedItem('Limpieza de tapizados', 60000), seedItem('Lavado de motor', 22000), seedItem('Pulido', 95000)] },
+    { id: uid(), nombre: 'Productos y extras', items: [seedItem('Aromatizante', 3500), seedItem('Cera líquida', 18000, 'l')] }
+  ];
+  function normPrecios(p) {
+    if (!Array.isArray(p) || !p.length) return seedPrecios();
+    return p.map(c => ({
+      id: c.id || uid(), nombre: String(c.nombre || 'Categoría'),
+      items: (Array.isArray(c.items) ? c.items : []).map(i => ({
+        id: i.id || uid(), nombre: String(i.nombre || ''), precio: Math.max(0, num(i.precio)), unidad: UNITS[i.unidad] ? i.unidad : 'u'
+      }))
+    }));
+  }
+
+  // ---------- Estado ----------
+  const vacio = () => ({ precios: seedPrecios(), ticket: emptyTicket(), turnos: [], log: [], legacy: null });
+  let state = vacio();
+  function save() {} // a propósito: en esta versión no se guarda nada
+  function log(txt) {
+    state.log.unshift({ id: uid(), ts: Date.now(), txt });
+    if (state.log.length > 300) state.log.length = 300;
+  }
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // ---------- Diálogos propios (en vez de prompt/confirm) ----------
+  const dlgAsk = $('#dlgAsk');
+  function ask({ title, msg = '', input = false, value = '', placeholder = '', ok = 'Aceptar', cancel = 'Cancelar', danger = false }) {
+    return new Promise(resolve => {
+      const inp = $('#askInput');
+      $('#askTitle').textContent = title;
+      $('#askMsg').textContent = msg;
+      $('#askMsg').style.display = msg ? '' : 'none';
+      inp.style.display = input ? '' : 'none';
+      inp.value = value;
+      inp.placeholder = placeholder;
+      $('#askYes').textContent = ok;
+      $('#askYes').classList.toggle('danger', danger);
+      $('#askNo').textContent = cancel;
+      let done = false;
+      const finish = v => { if (done) return; done = true; if (dlgAsk.open) dlgAsk.close(); resolve(v); };
+      $('#formAsk').onsubmit = e => { e.preventDefault(); finish(input ? inp.value : true); };
+      $('#askNo').onclick = () => finish(input ? null : false);
+      dlgAsk.oncancel = e => { e.preventDefault(); finish(input ? null : false); };
+      dlgAsk.showModal();
+      if (input) { inp.focus(); inp.select(); }
+    });
+  }
+  const askText = (title, value = '', placeholder = '') => ask({ title, input: true, value, placeholder, ok: 'Guardar' });
+  const askConfirm = (title, msg, opts = {}) => ask({ title, msg, ...opts });
+
+  // ---------- Navegación ----------
+  function buildNav() {
+    const html = Object.keys(VIEWS).map(k => `<button class="nav-btn" data-nav="${k}">${ICON[k]}<span>${VIEWS[k]}</span></button>`).join('');
+    $('#sideNav').innerHTML = html;
+    $('#bottomNav').innerHTML = html;
+    $$('[data-nav]').forEach(b => b.addEventListener('click', () => show(b.dataset.nav)));
+  }
+  function show(v) {
+    $$('.view').forEach(x => x.classList.toggle('active', x.id === 'view-' + v));
+    $$('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
+    $('#pageTitle').textContent = VIEWS[v];
+    $('#btnNuevoTurno').style.display = v === 'cobrar' ? 'none' : '';
+    renderAll();
+    window.scrollTo(0, 0);
+  }
+  function renderAll() {
+    renderPanel(); renderTurnos(); renderCobro(); renderHistorial();
+  }
+
+  // =====================================================
+  //  PANEL
+  // =====================================================
+  function logHTML(arr) {
+    if (!arr.length) return '<div class="empty">Todavía no hay actividad registrada.</div>';
+    return arr.map(l => `
+      <div class="log-item">
+        <small>${new Date(l.ts).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small>
+        <span>${esc(l.txt)}</span>
+      </div>`).join('');
+  }
+
+  function renderPanel() {
+    const hoy = todayStr(), mes = hoy.slice(0, 7);
+    const h = new Date().getHours();
+    $('#heroSaludo').textContent = h < 12 ? 'Buen día' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+    const fechaTxt = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('#heroFecha').textContent = fechaTxt.charAt(0).toUpperCase() + fechaTxt.slice(1);
+
+    const tHoy = state.turnos.filter(t => t.fecha === hoy && t.estado !== 'cancelado');
+    const espera = tHoy.filter(t => t.estado === 'pendiente' || t.estado === 'en_proceso');
+    const porCobrar = espera.reduce((s, t) => s + (t.precio || 0), 0);
+    const factHoy = tHoy.filter(t => t.estado === 'terminado').reduce((s, t) => s + (t.precio || 0), 0);
+    const termMes = state.turnos.filter(t => t.fecha.startsWith(mes) && t.estado === 'terminado');
+    const factMes = termMes.reduce((s, t) => s + (t.precio || 0), 0);
+    const promedio = termMes.length ? factMes / termMes.length : 0;
+    $('#panelStats').innerHTML = `
+      <div class="stat"><small>Turnos hoy</small><b>${tHoy.length}</b></div>
+      <div class="stat y"><small>En espera</small><b>${espera.length}</b></div>
+      <div class="stat y"><small>Por cobrar hoy</small><b>${money(porCobrar)}</b></div>
+      <div class="stat g"><small>Facturado hoy</small><b>${money(factHoy)}</b></div>
+      <div class="stat g"><small>Facturado del mes</small><b>${money(factMes)}</b></div>
+      <div class="stat"><small>Ticket promedio (mes)</small><b>${money(promedio)}</b></div>`;
+
+    const prox = espera.sort((a, b) => a.hora.localeCompare(b.hora));
+    $('#panelProximos').innerHTML = prox.length ? prox.map(t => `
+      <div class="row b-${t.estado}">
+        <div class="time">${esc(t.hora)}</div>
+        <div class="info">
+          <b>${esc(t.cliente)}</b>
+          <small>${esc([t.vehiculo, t.patente, t.servicio].filter(Boolean).join(' · '))}</small>
+        </div>
+        <div class="btns">
+          <span class="badge st-${t.estado}">${ESTADOS[t.estado]}</span>
+          ${t.precio > 0 ? `<b>${moneyC(t.precio)}</b>` : ''}
+          <button class="btn secondary small" data-action="cobrar" data-id="${t.id}" title="Calcular cobro">Cobrar</button>
+          ${NEXT[t.estado] ? `<button class="btn small" data-action="next" data-id="${t.id}">${NEXT[t.estado].label}</button>` : ''}
+        </div>
+      </div>`).join('') : '<div class="empty">No hay turnos pendientes para hoy.</div>';
+
+    // Gráfico 7 días
+    const dias = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); dias.push(d); }
+    const vals = dias.map(d => {
+      const f = dateStr(d);
+      return state.turnos.filter(t => t.fecha === f && t.estado === 'terminado').reduce((s, t) => s + (t.precio || 0), 0);
+    });
+    const max = Math.max(...vals, 1);
+    $('#chart').innerHTML = dias.map((d, i) => `
+      <div class="bar-col">
+        <span>${vals[i] ? moneyShort(vals[i]) : ''}</span>
+        <div class="bar ${vals[i] ? '' : 'zero'}" style="height:${Math.max(3, vals[i] / max * 100)}%"></div>
+        <small>${d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', '')}</small>
+      </div>`).join('');
+
+    // Lo más vendido (según el detalle de los cobros de turnos terminados del mes)
+    const agg = {};
+    termMes.filter(t => t.detalle).forEach(t => t.detalle.lineas.forEach(l => {
+      const a = agg[l.nombre] || (agg[l.nombre] = { nombre: l.nombre, veces: 0, total: 0 });
+      a.veces++; a.total += itemCost(l);
+    }));
+    const top = Object.values(agg).sort((a, b) => b.total - a.total).slice(0, 5);
+    const maxT = Math.max(...top.map(x => x.total), 1);
+    $('#panelTop').innerHTML = top.length ? top.map(x => `
+      <div class="top-row">
+        <div class="top-info"><b>${esc(x.nombre)}</b><small>${x.veces} ${x.veces === 1 ? 'vez' : 'veces'}</small></div>
+        <b class="top-val">${moneyC(x.total)}</b>
+        <div class="top-bar"><i style="width:${Math.max(4, x.total / maxT * 100)}%"></i></div>
+      </div>`).join('') : '<div class="empty">Cuando cobres con la calculadora y termines turnos, acá vas a ver qué se vende más.</div>';
+
+    const termHoy = tHoy.filter(t => t.estado === 'terminado' && t.precio > 0);
+    const caja = porPago(termHoy);
+    $('#panelCaja').innerHTML = termHoy.length
+      ? PAGO_KEYS.filter(k => caja[k]).map(k => `<div class="caja-row"><span>${pagoTxt(k)}</span><b>${money(caja[k])}</b></div>`).join('') +
+        `<div class="caja-row tot"><span>Total cobrado</span><span>${money(factHoy)}</span></div>`
+      : '<div class="empty">Todavía no se cobró nada hoy.</div>';
+
+    $('#panelActividad').innerHTML = logHTML(state.log.slice(0, 7));
+  }
+
+  $('#heroNuevo').addEventListener('click', () => abrirTurno(null));
+  $('#btnNuevoTurno').addEventListener('click', () => abrirTurno(null));
+  $('#heroCobrar').addEventListener('click', () => { cobroTab = 'calc'; show('cobrar'); });
+  $('#heroHoy').addEventListener('click', () => { fTodos.checked = false; fFecha.value = todayStr(); fEstado.value = ''; fBuscar.value = ''; show('turnos'); });
+  $('#verHistorial').addEventListener('click', () => { histTab = 'actividad'; syncHistTabs(); show('historial'); });
+
+  // =====================================================
+  //  TURNOS
+  // =====================================================
+  const fFecha = $('#fFecha'), fEstado = $('#fEstado'), fBuscar = $('#fBuscar'), fTodos = $('#fTodos');
+  fFecha.value = todayStr();
+  [fFecha, fEstado, fBuscar, fTodos].forEach(el => el.addEventListener('input', renderTurnos));
+
+  const matchQ = (t, q) => !q || [t.cliente, t.patente, t.vehiculo, t.telefono, t.servicio].join(' ').toLowerCase().includes(q);
+
+  function detalleHTML(t) {
+    const d = t.detalle;
+    if (!d || !d.lineas.length) return '';
+    return `<details class="det"><summary>Ver detalle del cobro</summary>
+      ${d.lineas.map(l => `<div class="drow"><span>${esc(l.nombre)}<small>${l.cantidad} ${uLabel(l.unidad)} × ${moneyC(l.precio)}${l.precioPor === 'u' ? '' : '/' + uLabel(l.precioPor)}</small></span><span>${money(itemCost(l))}</span></div>`).join('')}
+      ${d.descMonto > 0 ? `<div class="drow neg"><span>Descuento</span><span>− ${money(d.descMonto)}</span></div>` : ''}
+      <div class="drow tot"><span>Total</span><span>${money(d.total)}</span></div>
+    </details>`;
+  }
+
+  function renderTurnos() {
+    const q = fBuscar.value.trim().toLowerCase();
+    const lista = state.turnos
+      .filter(t => fTodos.checked || q || t.fecha === fFecha.value) // al buscar, se busca en todos los días
+      .filter(t => !fEstado.value || t.estado === fEstado.value)
+      .filter(t => matchQ(t, q))
+      .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+
+    const activos = lista.filter(t => t.estado !== 'cancelado');
+    $('#turnosStats').innerHTML = `
+      <div class="stat"><small>Turnos</small><b>${lista.length}</b></div>
+      <div class="stat y"><small>En espera</small><b>${lista.filter(t => t.estado === 'pendiente' || t.estado === 'en_proceso').length}</b></div>
+      <div class="stat g"><small>Terminados</small><b>${lista.filter(t => t.estado === 'terminado').length}</b></div>
+      <div class="stat"><small>Total estimado</small><b>${money(activos.reduce((s, t) => s + (t.precio || 0), 0))}</b></div>`;
+
+    $('#listaTurnos').innerHTML = lista.length ? lista.map(t => `
+      <div class="turno b-${t.estado}">
+        <div class="turno-time"><b>${esc(t.hora)}</b><small>${fmtFecha(t.fecha)}</small></div>
+        <div class="turno-body">
+          <h4>${esc(t.cliente)} <span class="badge st-${t.estado}">${ESTADOS[t.estado]}</span></h4>
+          ${t.vehiculo || t.patente ? `<p>${esc(t.vehiculo)} ${t.patente ? '· <b style="color:var(--tx)">' + esc(t.patente) + '</b>' : ''}</p>` : ''}
+          ${t.servicio ? `<p>${esc(t.servicio)}</p>` : ''}
+          ${t.telefono ? `<p><a href="tel:${esc(t.telefono)}">${esc(t.telefono)}</a></p>` : ''}
+          ${t.notas ? `<p>Notas: ${esc(t.notas)}</p>` : ''}
+          <p class="price">${t.precio > 0 ? money(t.precio) : '<span class="muted" style="font-weight:600">Sin cobro cargado</span>'}${t.pago ? ` <span class="muted" style="font-weight:600;font-size:.85rem">· ${pagoTxt(t.pago)}</span>` : ''}</p>
+          ${detalleHTML(t)}
+        </div>
+        <div class="turno-foot">
+          <div class="grp">
+            ${NEXT[t.estado] ? `<button class="btn small" data-action="next" data-id="${t.id}">${NEXT[t.estado].label}</button>` : ''}
+            <select class="estado-sel" data-action="estado" data-id="${t.id}">
+              ${Object.entries(ESTADOS).map(([k, v]) => `<option value="${k}" ${k === t.estado ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grp">
+            <button class="btn secondary small" data-action="cobrar" data-id="${t.id}">Cobrar</button>
+            <button class="btn secondary small" data-action="edit" data-id="${t.id}">Editar</button>
+            <button class="btn danger small" data-action="del" data-id="${t.id}">Eliminar</button>
+          </div>
+        </div>
+      </div>`).join('') : '<div class="card empty">No hay turnos para este filtro.<br>Usá “+ Nuevo turno” para agregar uno.</div>';
+  }
+
+  function setEstado(t, to) {
+    t.estado = to;
+    log(`Turno de ${t.cliente} (${t.hora}): ${ESTADOS[to]}`);
+    save(); renderAll();
+  }
+
+  async function turnoClick(e) {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const t = state.turnos.find(x => x.id === btn.dataset.id);
+    if (!t) return;
+    const a = btn.dataset.action;
+    if (a === 'next' && NEXT[t.estado]) {
+      if (NEXT[t.estado].to === 'terminado' && !(t.precio > 0) &&
+          await askConfirm('Turno sin cobro', `El turno de ${t.cliente} no tiene cobro cargado.\n¿Querés calcularlo ahora?`, { ok: 'Cobrar', cancel: 'Terminar sin cobro' })) {
+        await cobrarTurno(t); return;
+      }
+      setEstado(t, NEXT[t.estado].to);
+    }
+    if (a === 'edit') abrirTurno(t);
+    if (a === 'cobrar') await cobrarTurno(t);
+    if (a === 'del' && await askConfirm('Eliminar turno', `¿Eliminar el turno de ${t.cliente}?`, { ok: 'Eliminar', danger: true })) {
+      state.turnos = state.turnos.filter(x => x.id !== t.id);
+      if (state.ticket.turnoId === t.id) state.ticket.turnoId = null;
+      log(`Turno eliminado: ${t.cliente} (${fmtFecha(t.fecha)} ${t.hora})`);
+      save(); renderAll(); toast('Turno eliminado');
+    }
+  }
+  $('#listaTurnos').addEventListener('click', turnoClick);
+  $('#panelProximos').addEventListener('click', turnoClick);
+  $('#listaTurnos').addEventListener('change', e => {
+    if (e.target.dataset.action === 'estado') {
+      const t = state.turnos.find(x => x.id === e.target.dataset.id);
+      if (t && t.estado !== e.target.value) setEstado(t, e.target.value);
+    }
+  });
+
+  // --- Diálogo de turno ---
+  const dlg = $('#dlgTurno');
+  let editId = null, pendingDetalle = null;
+  const campos = { cliente: '#tCliente', telefono: '#tTelefono', patente: '#tPatente', vehiculo: '#tVehiculo', servicio: '#tServicio', fecha: '#tFecha', hora: '#tHora', precio: '#tPrecio', estado: '#tEstado', pago: '#tPago', notas: '#tNotas' };
+  $('#tPago').innerHTML = '<option value="">Sin especificar</option>' + Object.keys(PAGOS).map(k => `<option value="${k}">${pagoTxt(k)}</option>`).join('');
+
+  // pre = datos que vienen de la calculadora { precio, detalle, estado }
+  function abrirTurno(t, pre) {
+    editId = t ? t.id : null;
+    pendingDetalle = pre && pre.detalle ? pre.detalle : null;
+    $('#dlgTitulo').textContent = t ? 'Editar turno' : (pre ? 'Turno nuevo con este cobro' : 'Nuevo turno');
+    Object.entries(campos).forEach(([k, sel]) => { $(sel).value = t ? (t[k] ?? '') : ''; });
+    if (!t) {
+      $('#tFecha').value = fTodos.checked ? todayStr() : fFecha.value || todayStr();
+      $('#tHora').value = pre ? new Date().toTimeString().slice(0, 5) : '';
+      $('#tEstado').value = pre && pre.estado ? pre.estado : 'pendiente';
+      if (pre) $('#tPrecio').value = pre.precio;
+      $('#tPago').value = pre && pre.pago ? pre.pago : '';
+    }
+    dlg.showModal();
+  }
+  dlg.addEventListener('close', () => { pendingDetalle = null; });
+  $('#btnCancelarTurno').addEventListener('click', () => dlg.close());
+
+  $('#formTurno').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {};
+    Object.entries(campos).forEach(([k, sel]) => data[k] = $(sel).value.trim());
+    data.patente = data.patente.toUpperCase();
+    data.precio = Math.max(0, num(data.precio));
+    if (!PAGOS[data.pago]) data.pago = '';
+    if (!data.cliente || !data.fecha || !data.hora) return;
+    const conCobro = !editId ? pendingDetalle : null; // se guarda antes de cualquier await/close
+
+    const choque = state.turnos.find(t => t.id !== editId && t.fecha === data.fecha && t.hora === data.hora && t.estado !== 'cancelado');
+    if (choque && !(await askConfirm('Horario ocupado', `Ya hay un turno a las ${data.hora} ese día (${choque.cliente}).\n¿Guardar igual?`, { ok: 'Guardar igual' }))) return;
+
+    if (editId) {
+      const t = state.turnos.find(t => t.id === editId);
+      const cambioManual = t.detalle && round2(data.precio) !== round2(t.detalle.total);
+      Object.assign(t, data);
+      if (cambioManual) delete t.detalle; // el precio se tocó a mano: el detalle ya no coincide
+      log(`Turno editado: ${data.cliente} (${fmtFecha(data.fecha)} ${data.hora})`);
+    } else {
+      const nt = { id: uid(), ...data };
+      // si el precio se cambió a mano, el detalle de la calculadora ya no coincide
+      if (conCobro && round2(data.precio) === round2(conCobro.total)) nt.detalle = conCobro;
+      state.turnos.push(nt);
+      log(`Turno nuevo: ${data.cliente} (${fmtFecha(data.fecha)} ${data.hora})${conCobro ? ' · cobro ' + money(nt.precio) : ''}`);
+      if (conCobro) { state.ticket = emptyTicket(); }
+    }
+    save();
+    if (!fTodos.checked) fFecha.value = data.fecha;
+    dlg.close();
+    renderAll();
+    toast(conCobro ? 'Turno creado con el cobro' : 'Turno guardado');
+  });
+
+  // =====================================================
+  //  COBRAR · calculadora
+  // =====================================================
+  let cobroTab = 'calc';
+  const findItem = id => { for (const c of state.precios) { const i = c.items.find(x => x.id === id); if (i) return i; } return null; };
+  const findLine = id => state.ticket.lineas.find(l => l.id === id);
+
+  function calcTicket(t = state.ticket) {
+    const subtotal = round2(t.lineas.reduce((s, l) => s + itemCost(l), 0));
+    let d = t.desc.tipo === '%' ? subtotal * Math.min(100, t.desc.valor) / 100 : t.desc.valor;
+    d = round2(Math.min(Math.max(0, d), subtotal));
+    return { subtotal, descMonto: d, total: round2(subtotal - d) };
+  }
+  function ticketSnapshot() {
+    const c = calcTicket();
+    return {
+      lineas: state.ticket.lineas.map(l => ({ ...l })),
+      descuento: { ...state.ticket.desc },
+      subtotal: c.subtotal, descMonto: c.descMonto, total: c.total
+    };
+  }
+  function ticketFromDetalle(d) {
+    return {
+      lineas: d.lineas.map(l => normLine({ ...l, id: uid() })),
+      desc: d.descuento ? { tipo: d.descuento.tipo === '$' ? '$' : '%', valor: num(d.descuento.valor) } : { tipo: '%', valor: 0 },
+      turnoId: null
+    };
+  }
+
+  function renderCobro() {
+    // si el turno del ticket ya no existe, se suelta
+    if (state.ticket.turnoId && !state.turnos.some(t => t.id === state.ticket.turnoId)) state.ticket.turnoId = null;
+    syncCobroTabs();
+    renderCatalogo();
+    renderTicket();
+    renderPrecios();
+  }
+  function syncCobroTabs() {
+    $$('#cobroTabs button').forEach(b => b.classList.toggle('active', b.dataset.c === cobroTab));
+    $('#cobro-calc').hidden = cobroTab !== 'calc';
+    $('#cobro-precios').hidden = cobroTab !== 'precios';
+  }
+
+  // ----- catálogo (botones de la lista de precios) -----
+  function renderCatalogo() {
+    const q = $('#cSearch').value.trim().toLowerCase();
+    const html = state.precios.map(cat => {
+      const items = cat.items.filter(i => !q || i.nombre.toLowerCase().includes(q) || cat.nombre.toLowerCase().includes(q));
+      if (!items.length && q) return '';
+      return `<div class="cat"><h4 class="cat-title">${esc(cat.nombre)}</h4><div class="tiles">${items.map(i => {
+        const n = state.ticket.lineas.filter(l => l.itemId === i.id).reduce((s, l) => s + (UNITS[l.unidad].fam === 'u' ? l.cantidad : 1), 0);
+        return `<button class="tile ${n ? 'on' : ''}" data-action="add" data-item="${i.id}">
+          <span class="t-name">${esc(i.nombre || 'Sin nombre')}</span>
+          <span class="t-price ${i.precio > 0 ? '' : 'none'}">${i.precio > 0 ? moneyC(i.precio) + (i.unidad === 'u' ? '' : ' / ' + uLabel(i.unidad)) : 'Sin precio'}</span>
+          ${n ? `<span class="t-badge">${round2(n)}</span>` : ''}
+        </button>`;
+      }).join('')}${q ? '' : `<button class="tile add-tile" data-action="nuevo-item" data-cat="${cat.id}"><span class="t-name">+ Agregar</span><span class="t-price none">a ${esc(cat.nombre)}</span></button>`}</div></div>`;
+    }).join('');
+    $('#catalogo').innerHTML = (html || `<div class="empty">${q ? 'No hay nada con ese nombre.' : 'Todavía no hay secciones.'}</div>`) +
+      (q ? '' : '<button class="btn secondary small" data-action="nuevo-item" style="margin-top:14px">+ Nueva sección</button>');
+  }
+  $('#cSearch').addEventListener('input', renderCatalogo);
+
+  function addFromCatalog(itemId) {
+    const it = findItem(itemId);
+    if (!it) return;
+    const ex = state.ticket.lineas.find(l => l.itemId === it.id && l.unidad === l.precioPor && l.precio === it.precio);
+    if (ex) ex.cantidad = round2(ex.cantidad + 1);
+    else state.ticket.lineas.push(normLine({ itemId: it.id, nombre: it.nombre || 'Sin nombre', cantidad: 1, unidad: it.unidad, precio: it.precio, precioPor: it.unidad }));
+    save(); renderCatalogo(); renderTicket();
+  }
+
+  // ----- ticket -----
+  function renderTicket() {
+    const t = state.ticket;
+    const turno = t.turnoId && state.turnos.find(x => x.id === t.turnoId);
+    $('#ticketTurno').innerHTML = turno ? `
+      <div class="turno-chip"><span>Cobrando a <b>${esc(turno.cliente)}</b> · ${esc(turno.hora)} ${fmtFecha(turno.fecha).slice(0, 5)}</span>
+      <button class="btn secondary small" data-action="quitar-turno">Soltar</button></div>` : '';
+
+    $('#ticketLineas').innerHTML = t.lineas.length ? t.lineas.map(l => {
+      const fam = UNITS[l.unidad].fam;
+      const ids = `data-line="${l.id}"`;
+      return `<div class="tline">
+        <div class="tl-head"><b>${esc(l.nombre)}</b><button class="icon-btn" data-action="del-line" ${ids} title="Quitar" aria-label="Quitar">×</button></div>
+        <div class="tl-body">
+          <div class="stepper">
+            <button class="step-btn" data-action="dec" ${ids} aria-label="Menos">−</button>
+            <input type="number" min="0" step="any" inputmode="decimal" data-lf="cantidad" ${ids} value="${l.cantidad}" aria-label="Cantidad">
+            <button class="step-btn" data-action="inc" ${ids} aria-label="Más">+</button>
+            ${fam === 'u' ? '<span class="u-fixed">un.</span>' : `<select class="unit" data-lf="unidad" ${ids} aria-label="Unidad de medida">${unitOpts(l.unidad, fam)}</select>`}
+          </div>
+          <div class="tl-price">
+            <span class="x">×  $</span>
+            <input type="number" min="0" step="any" inputmode="decimal" data-lf="precio" ${ids} value="${l.precio}" aria-label="Precio">
+            ${l.precioPor === 'u' ? '' : `<span class="per">/ ${uLabel(l.precioPor)}</span>`}
+            <span class="tl-sub" data-lsub="${l.id}">${money(itemCost(l))}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('') : '<div class="empty">Tocá un servicio de la lista para sumarlo al ticket.</div>';
+
+    const dv = $('#descValor');
+    if (document.activeElement !== dv) dv.value = t.desc.valor || '';
+    $('#descTipo').value = t.desc.tipo;
+    renderTotales();
+  }
+
+  function renderTotales() {
+    const t = state.ticket, c = calcTicket();
+    $('#ticketTotales').innerHTML = `
+      <div class="trow"><span>Subtotal</span><span>${money(c.subtotal)}</span></div>
+      ${c.descMonto > 0 ? `<div class="trow neg"><span>Descuento${t.desc.tipo === '%' ? ' (' + t.desc.valor + '%)' : ''}</span><span>− ${money(c.descMonto)}</span></div>` : ''}
+      <div class="trow total"><span>TOTAL</span><b id="totalValor">${money(c.total)}</b></div>`;
+    $('#barTotal').textContent = money(c.total);
+    const turno = t.turnoId && state.turnos.find(x => x.id === t.turnoId);
+    $('#btnAsignar').textContent = turno ? `Guardar en el turno de ${turno.cliente}` : 'Asignar a un turno';
+    const vacio = !t.lineas.length || c.total <= 0;
+    $$('[data-action="asignar"]').forEach(b => { b.disabled = vacio; });
+    $('#btnLimpiar').disabled = !t.lineas.length && !t.desc.valor && !t.turnoId;
+  }
+
+  function updateLineSub(l) {
+    const el = $(`[data-lsub="${l.id}"]`);
+    if (el) el.textContent = money(itemCost(l));
+  }
+
+  $('#ticketLineas').addEventListener('input', e => {
+    const f = e.target.dataset.lf;
+    if (!f || e.target.tagName === 'SELECT') return;
+    const l = findLine(e.target.dataset.line);
+    if (!l) return;
+    l[f] = Math.max(0, num(e.target.value));
+    save(); updateLineSub(l); renderTotales();
+    if (f === 'cantidad') renderCatalogo();
+  });
+  $('#ticketLineas').addEventListener('change', e => {
+    if (e.target.tagName !== 'SELECT' || e.target.dataset.lf !== 'unidad') return;
+    const l = findLine(e.target.dataset.line);
+    if (!l || !UNITS[e.target.value]) return;
+    l.unidad = e.target.value;
+    save(); renderTicket();
+  });
+  $('#descValor').addEventListener('input', e => { state.ticket.desc.valor = Math.max(0, num(e.target.value)); save(); renderTotales(); });
+  $('#descTipo').addEventListener('change', e => { state.ticket.desc.tipo = e.target.value === '$' ? '$' : '%'; save(); renderTotales(); });
+
+  // al tocar un número se selecciona todo para pisarlo directamente
+  $('#view-cobrar').addEventListener('focusin', e => {
+    if (e.target.type === 'number') { try { e.target.select(); } catch (err) {} }
+  });
+
+  async function limpiarTicket(pedirConfirmacion = true) {
+    const t = state.ticket;
+    if (pedirConfirmacion && t.lineas.length && !(await askConfirm('Vaciar ticket', '¿Querés borrar todo lo que cargaste en el ticket?', { ok: 'Vaciar', danger: true }))) return;
+    state.ticket = emptyTicket();
+    save(); renderCatalogo(); renderTicket();
+  }
+  $('#btnLimpiar').addEventListener('click', () => limpiarTicket());
+
+  // ----- ítem manual -----
+  const dlgManual = $('#dlgManual');
+  $('#mUnidad').innerHTML = unitOpts('u');
+  // catId: null = ítem suelto (solo ticket) · id = sección elegida · '__nueva' = crear sección
+  function abrirManual(catId = null) {
+    $('#mTitulo').textContent = catId === '__nueva' ? 'Nueva sección' : catId ? 'Nuevo ítem' : 'Ítem manual';
+    $('#mNombre').value = ''; $('#mCant').value = '1'; $('#mPrecio').value = ''; $('#mUnidad').value = 'u'; $('#mNuevaCat').value = '';
+    $('#mCat').innerHTML = state.precios.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('') + '<option value="__nueva">+ Nueva sección…</option>';
+    $('#mCat').value = catId || (state.precios[0] ? state.precios[0].id : '__nueva');
+    $('#mGuardar').checked = !!catId;
+    syncManual();
+    dlgManual.showModal();
+    (catId === '__nueva' ? $('#mNuevaCat') : $('#mNombre')).focus();
+  }
+  function syncManual() {
+    const g = $('#mGuardar').checked;
+    $('#mCatWrap').hidden = !g;
+    $('#mNuevaCatWrap').hidden = !g || $('#mCat').value !== '__nueva';
+  }
+  $('#mGuardar').addEventListener('change', syncManual);
+  $('#mCat').addEventListener('change', () => { syncManual(); if (!$('#mNuevaCatWrap').hidden) $('#mNuevaCat').focus(); });
+  $('#btnManual').addEventListener('click', () => abrirManual(null));
+  $('#mCancel').addEventListener('click', () => dlgManual.close());
+  $('#formManual').addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = $('#mNombre').value.trim();
+    if (!nombre) return;
+    const unidad = UNITS[$('#mUnidad').value] ? $('#mUnidad').value : 'u';
+    const precio = Math.max(0, num($('#mPrecio').value));
+    let itemId = null;
+    if ($('#mGuardar').checked) {
+      let cat;
+      if ($('#mCat').value === '__nueva') {
+        const n = $('#mNuevaCat').value.trim();
+        if (!n) { toast('Poné un nombre para la sección nueva'); $('#mNuevaCat').focus(); return; }
+        cat = { id: uid(), nombre: n, items: [] };
+        state.precios.push(cat);
+      } else cat = state.precios.find(c => c.id === $('#mCat').value);
+      if (cat) {
+        const it = { id: uid(), nombre, precio, unidad };
+        cat.items.push(it); itemId = it.id;
+        log(`Lista de precios: "${nombre}" agregado en ${cat.nombre}`);
+      }
+    }
+    state.ticket.lineas.push(normLine({ itemId, nombre, cantidad: num($('#mCant').value) || 1, unidad, precio, precioPor: unidad }));
+    save(); dlgManual.close(); renderCatalogo(); renderTicket(); renderPrecios();
+    toast(itemId ? 'Agregado al ticket y a la lista de precios' : 'Agregado al ticket');
+  });
+
+  // ----- acciones (botones) de la vista Cobrar -----
+  $('#view-cobrar').addEventListener('click', async e => {
+    const tab = e.target.closest('#cobroTabs [data-c]');
+    if (tab) {
+      cobroTab = tab.dataset.c; syncCobroTabs();
+      // al volver a la calculadora, los botones reflejan los precios y nombres recién editados
+      if (cobroTab === 'calc') { renderCatalogo(); renderTicket(); }
+      return;
+    }
+    const b = e.target.closest('[data-action]');
+    if (!b) return;
+    const a = b.dataset.action;
+    const l = b.dataset.line ? findLine(b.dataset.line) : null;
+    switch (a) {
+      case 'add': addFromCatalog(b.dataset.item); break;
+      case 'nuevo-item': abrirManual(b.dataset.cat || '__nueva'); break;
+      case 'asignar': abrirAsignar(); break;
+      case 'ver-ticket': $('#calcTicket').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+      case 'quitar-turno': state.ticket.turnoId = null; save(); renderTicket(); break;
+      case 'del-line':
+        if (l) { state.ticket.lineas = state.ticket.lineas.filter(x => x.id !== l.id); save(); renderCatalogo(); renderTicket(); }
+        break;
+      case 'inc':
+        if (l) { l.cantidad = round2(l.cantidad + UNITS[l.unidad].step); save(); renderCatalogo(); renderTicket(); }
+        break;
+      case 'dec':
+        if (l) {
+          const step = UNITS[l.unidad].step;
+          if (UNITS[l.unidad].fam === 'u' && l.cantidad - step <= 0) state.ticket.lineas = state.ticket.lineas.filter(x => x.id !== l.id);
+          else l.cantidad = Math.max(0, round2(l.cantidad - step));
+          save(); renderCatalogo(); renderTicket();
+        }
+        break;
+      case 'add-pitem': {
+        const cat = state.precios.find(c => c.id === b.dataset.cat);
+        if (!cat) break;
+        const it = seedItem('');
+        cat.items.push(it);
+        save(); renderPrecios();
+        const inp = $(`input[data-pf="nombre"][data-item="${it.id}"]`);
+        if (inp) { inp.focus({ preventScroll: true }); inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        break;
+      }
+      case 'del-pitem': {
+        const cat = state.precios.find(c => c.id === b.dataset.cat);
+        const it = cat && cat.items.find(i => i.id === b.dataset.item);
+        if (it && await askConfirm('Quitar de la lista', `¿Quitar "${it.nombre || 'este ítem'}" de la lista de precios?`, { ok: 'Quitar', danger: true })) {
+          cat.items = cat.items.filter(i => i.id !== it.id);
+          save(); renderPrecios(); renderCatalogo();
+        }
+        break;
+      }
+      case 'ren-cat': {
+        const cat = state.precios.find(c => c.id === b.dataset.cat);
+        const n = cat && ((await askText('Renombrar categoría', cat.nombre)) || '').trim();
+        if (cat && n) { cat.nombre = n; save(); renderPrecios(); renderCatalogo(); }
+        break;
+      }
+      case 'del-cat': {
+        const cat = state.precios.find(c => c.id === b.dataset.cat);
+        if (cat && await askConfirm('Eliminar categoría', `¿Eliminar "${cat.nombre}" con todos sus precios?`, { ok: 'Eliminar', danger: true })) {
+          state.precios = state.precios.filter(c => c.id !== cat.id);
+          save(); renderPrecios(); renderCatalogo();
+        }
+        break;
+      }
+    }
+  });
+
+  // ----- lista de precios (editor) -----
+  function renderPrecios() {
+    const cont = $('#precios');
+    cont.innerHTML = state.precios.length ? state.precios.map(cat => `
+      <div class="card">
+        <div class="sec-head">
+          <h3>${esc(cat.nombre)}</h3>
+          <div class="sec-actions">
+            <button class="btn secondary small" data-action="ren-cat" data-cat="${cat.id}">Renombrar</button>
+            <button class="btn danger small" data-action="del-cat" data-cat="${cat.id}">Eliminar</button>
+          </div>
+        </div>
+        <div>${cat.items.map(i => `
+          <div class="pitem">
+            <div class="f-name"><label>Nombre</label>
+              <input data-pf="nombre" data-cat="${cat.id}" data-item="${i.id}" value="${esc(i.nombre)}" placeholder="Ej: Lavado completo"></div>
+            <div><label>Precio</label>
+              <div class="qty-wrap">
+                <input type="number" min="0" step="any" inputmode="decimal" data-pf="precio" data-cat="${cat.id}" data-item="${i.id}" value="${i.precio}">
+                <select class="unit" data-pf="unidad" data-cat="${cat.id}" data-item="${i.id}" aria-label="Precio por">${unitOpts(i.unidad, null, '/ ')}</select>
+              </div></div>
+            <div><button class="btn danger small" data-action="del-pitem" data-cat="${cat.id}" data-item="${i.id}" title="Quitar">Quitar</button></div>
+          </div>`).join('')}</div>
+        <div style="margin-top:10px"><button class="btn secondary small" data-action="add-pitem" data-cat="${cat.id}">+ Agregar a ${esc(cat.nombre)}</button></div>
+      </div>`).join('') : '<div class="card empty">No hay categorías.<br>Tocá “+ Nueva categoría” para empezar.</div>';
+  }
+
+  function pItemFromEvent(e) {
+    const cat = state.precios.find(c => c.id === e.target.dataset.cat);
+    return cat && cat.items.find(i => i.id === e.target.dataset.item);
+  }
+  $('#precios').addEventListener('input', e => {
+    const f = e.target.dataset.pf;
+    if (!f || e.target.tagName === 'SELECT') return;
+    const it = pItemFromEvent(e);
+    if (!it) return;
+    it[f] = f === 'nombre' ? e.target.value : Math.max(0, num(e.target.value));
+    save();
+  });
+  $('#precios').addEventListener('change', e => {
+    if (e.target.tagName !== 'SELECT' || e.target.dataset.pf !== 'unidad' || !UNITS[e.target.value]) return;
+    const it = pItemFromEvent(e);
+    if (it) { it.unidad = e.target.value; save(); }
+  });
+  $('#precios').addEventListener('focusin', e => {
+    if (e.target.type === 'number') { try { e.target.select(); } catch (err) {} }
+  });
+  $('#btnNuevaCat').addEventListener('click', async () => {
+    const nombre = ((await askText('Nueva categoría', '', 'Ej: Motos, Camionetas, Extras')) || '').trim();
+    if (!nombre) return;
+    const cat = { id: uid(), nombre, items: [seedItem('')] };
+    state.precios.push(cat);
+    save(); renderPrecios();
+    const inp = $(`input[data-pf="nombre"][data-item="${cat.items[0].id}"]`);
+    if (inp) { inp.focus({ preventScroll: true }); inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  });
+
+  // ----- asignar el cobro a un turno -----
+  const dlgAsg = $('#dlgAsignar');
+  let asgSel = null, asgPago = 'efectivo', ultimoPago = 'efectivo';
+  function renderAsgPagos() {
+    $('#asgPagos').innerHTML = Object.keys(PAGOS).map(k => `<button type="button" data-pago="${k}" class="${k === asgPago ? 'on' : ''}">${pagoTxt(k)}</button>`).join('');
+  }
+  $('#asgPagos').addEventListener('click', e => {
+    const b = e.target.closest('[data-pago]');
+    if (b) { asgPago = b.dataset.pago; renderAsgPagos(); }
+  });
+  function abrirAsignar() {
+    const c = calcTicket();
+    if (!state.ticket.lineas.length || c.total <= 0) { toast('Agregá algo al ticket primero'); return; }
+    asgSel = state.ticket.turnoId && state.turnos.some(t => t.id === state.ticket.turnoId) ? state.ticket.turnoId : null;
+    const tSel = asgSel && state.turnos.find(t => t.id === asgSel);
+    $('#asgResumen').innerHTML = `Total a cobrar: <b style="color:var(--or2)">${money(c.total)}</b>`;
+    $('#asgTodos').checked = !!(tSel && tSel.fecha !== todayStr());
+    $('#asgTerminar').checked = true;
+    renderAsgLista();
+    asgPago = (tSel && tSel.pago) || ultimoPago;
+    renderAsgPagos();
+    dlgAsg.showModal();
+  }
+  function renderAsgLista() {
+    const hoy = todayStr(), todos = $('#asgTodos').checked;
+    const lista = state.turnos
+      .filter(t => t.id === asgSel || (t.estado !== 'cancelado' && (todos || t.fecha === hoy)))
+      .sort((a, b) => ((a.estado === 'terminado') - (b.estado === 'terminado')) || (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+    $('#asgLista').innerHTML = lista.length ? lista.map(t => `
+      <label class="asg-row">
+        <input type="radio" name="asgT" value="${t.id}" ${t.id === asgSel ? 'checked' : ''}>
+        <div class="info">
+          <b>${esc(t.cliente)}</b>
+          <small>${esc(t.hora)} · ${fmtFecha(t.fecha)}${t.vehiculo || t.patente ? ' · ' + esc([t.vehiculo, t.patente].filter(Boolean).join(' ')) : ''}</small>
+        </div>
+        <div style="text-align:right"><span class="badge st-${t.estado}">${ESTADOS[t.estado]}</span>${t.precio > 0 ? `<small>${moneyC(t.precio)}</small>` : ''}</div>
+      </label>`).join('') : '<div class="empty">No hay turnos para hoy.<br>Tocá “+ Turno nuevo” para un cliente sin turno.</div>';
+  }
+  $('#asgTodos').addEventListener('change', renderAsgLista);
+  $('#asgLista').addEventListener('change', e => { if (e.target.name === 'asgT') asgSel = e.target.value; });
+  $('#asgCancel').addEventListener('click', () => dlgAsg.close());
+
+  $('#formAsignar').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = asgSel && state.turnos.find(x => x.id === asgSel);
+    if (!t) { toast('Elegí un turno de la lista'); return; }
+    const terminar = $('#asgTerminar').checked;
+    const snap = ticketSnapshot();
+    t.precio = snap.total;
+    t.detalle = snap;
+    t.pago = asgPago; ultimoPago = asgPago;
+    if (terminar && t.estado !== 'terminado') t.estado = 'terminado';
+    log(`Cobro asignado a ${t.cliente}: ${money(snap.total)} · ${PAGOS[asgPago]}${terminar ? ' (terminado)' : ''}`);
+    state.ticket = emptyTicket();
+    save(); dlgAsg.close(); renderAll();
+    toast(`Cobro de ${money(snap.total)} guardado en el turno de ${t.cliente}`);
+  });
+
+  $('#asgNuevo').addEventListener('click', () => {
+    const terminar = $('#asgTerminar').checked;
+    const snap = ticketSnapshot();
+    dlgAsg.close();
+    ultimoPago = asgPago;
+    abrirTurno(null, { precio: snap.total, detalle: snap, estado: terminar ? 'terminado' : 'pendiente', pago: asgPago });
+  });
+
+  // abrir la calculadora para cobrar un turno puntual
+  async function cobrarTurno(t) {
+    const tk = state.ticket;
+    if (tk.lineas.length && tk.turnoId !== t.id) {
+      if (!(await askConfirm('Cobro en curso', 'Ya hay un ticket armado. ¿Reemplazarlo por el de este turno?', { ok: 'Reemplazar' }))) return;
+    }
+    if (tk.turnoId !== t.id || !tk.lineas.length) {
+      state.ticket = t.detalle ? ticketFromDetalle(t.detalle) : emptyTicket();
+    }
+    state.ticket.turnoId = t.id;
+    save(); cobroTab = 'calc'; show('cobrar');
+  }
+
+  // =====================================================
+  //  HISTORIAL
+  // =====================================================
+  let histTab = 'turnos';
+  const hMes = $('#hMes'), hEstado = $('#hEstado'), hBuscar = $('#hBuscar');
+  [hMes, hEstado, hBuscar].forEach(el => el.addEventListener('input', renderHistorial));
+
+  function syncHistTabs() { $$('#histTabs button').forEach(b => b.classList.toggle('active', b.dataset.h === histTab)); }
+  $('#histTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-h]');
+    if (!b) return;
+    histTab = b.dataset.h; syncHistTabs(); renderHistorial();
+  });
+
+  function renderHistorial() {
+    $('#histFiltros').style.display = histTab === 'turnos' ? '' : 'none';
+    const cont = $('#histLista');
+
+    if (histTab === 'turnos') {
+      const q = hBuscar.value.trim().toLowerCase();
+      const lista = state.turnos
+        .filter(t => !hMes.value || t.fecha.startsWith(hMes.value))
+        .filter(t => !hEstado.value || t.estado === hEstado.value)
+        .filter(t => matchQ(t, q))
+        .sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+      const term = lista.filter(t => t.estado === 'terminado');
+      const fact = term.reduce((s, t) => s + (t.precio || 0), 0);
+      const caja = porPago(term);
+      cont.innerHTML = `
+        <div class="hist-sum"><span>Turnos: <b>${lista.length}</b></span><span>Facturado (terminados): <b>${money(fact)}</b></span>
+        ${PAGO_KEYS.filter(k => caja[k]).map(k => `<span>${pagoTxt(k)}: <b>${money(caja[k])}</b></span>`).join('')}</div>` +
+        (lista.length ? lista.map(t => `
+          <div class="row b-${t.estado}" style="align-items:flex-start">
+            <div class="time" style="font-size:.85rem">${fmtFecha(t.fecha).slice(0, 5)}<br><small class="muted">${esc(t.hora)}</small></div>
+            <div class="info">
+              <b style="white-space:normal">${esc(t.cliente)}</b>
+              <small>${esc([t.vehiculo, t.patente, t.servicio].filter(Boolean).join(' · '))}</small>
+              ${detalleHTML(t)}
+            </div>
+            <div style="text-align:right"><b>${money(t.precio)}</b><br><span class="badge st-${t.estado}">${ESTADOS[t.estado]}</span>${t.pago ? `<br><small class="muted">${pagoTxt(t.pago)}</small>` : ''}</div>
+          </div>`).join('') : '<div class="card empty">No hay turnos con ese filtro.</div>');
+    }
+
+    if (histTab === 'actividad') {
+      cont.innerHTML = `<div class="card">${logHTML(state.log)}</div>`;
+    }
+
+    if (histTab === 'datos') {
+      cont.innerHTML = `<div class="card">
+        <h3 class="card-title"><span><span class="dot"></span>Sincronización</span></h3>
+        <p class="hint" style="margin-bottom:10px">Estado: <b id="syncInfo">…</b></p>
+        <p class="hint">En la app real, los datos se comparten entre los dispositivos del negocio. Acá quedan solo en esta pestaña.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title"><span><span class="dot"></span>Copia de seguridad</span></h3>
+        <p class="hint">Por las dudas, descargá una copia cada tanto (un archivo .json). Si algo sale mal, la podés volver a cargar.</p>
+        <div class="hero-actions">
+          <button class="btn" data-action="exportar">Descargar copia</button>
+          <button class="btn secondary" data-action="importar">Cargar copia</button>
+        </div>
+        <p class="hint" style="margin:12px 0 0">Turnos: <b>${state.turnos.length}</b> · Ítems en la lista de precios: <b>${state.precios.reduce((s, c) => s + c.items.length, 0)}</b></p>
+      </div>`;
+      setSync();
+    }
+  }
+
+  // ---------- Copia de seguridad ----------
+  $('#histLista').addEventListener('click', async e => {
+    const b = e.target.closest('[data-action]');
+    if (!b) return;
+    if (b.dataset.action === 'exportar') {
+      const blob = new Blob([JSON.stringify({ app: 'lavadero', version: 1, exportado: new Date().toISOString(), ...state }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `lavadero-copia-${todayStr()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Copia descargada');
+    }
+    if (b.dataset.action === 'importar') {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.onchange = async () => {
+        const f = inp.files[0];
+        if (!f) return;
+        let raw;
+        try { raw = JSON.parse(await f.text()); } catch (err) { toast('El archivo no es una copia válida'); return; }
+        if (!raw || !Array.isArray(raw.turnos)) { toast('El archivo no es una copia válida'); return; }
+        if (!(await askConfirm('Cargar copia', `La copia tiene ${raw.turnos.length} turnos.\nVa a REEMPLAZAR todos los datos actuales. ¿Seguir?`, { ok: 'Reemplazar', danger: true }))) return;
+        state = {
+          precios: normPrecios(raw.precios), ticket: normTicket(raw.ticket),
+          turnos: raw.turnos.map(normTurno), log: Array.isArray(raw.log) ? raw.log : [], legacy: raw.legacy || null,
+        };
+        log('Se cargó una copia de seguridad');
+        save(); renderAll(); toast('Copia cargada');
+      };
+      inp.click();
+    }
+  });
+
+  // ---------- Cambios externos ----------
+  // si la app quedó abierta de un día para otro, "hoy" se actualiza solo
+  let diaActual = todayStr();
+  function revisarDia() {
+    const hoy = todayStr();
+    if (hoy === diaActual) return;
+    if (fFecha.value === diaActual) fFecha.value = hoy;
+    diaActual = hoy;
+    renderAll();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarDia(); });
+  setInterval(revisarDia, 60000);
+
+  function setSync() {
+    const el = $('#syncState');
+    el.className = 'sync off';
+    el.title = 'Versión de prueba';
+    el.querySelector('span').textContent = 'Prueba';
+    const info = $('#syncInfo');
+    if (info) info.textContent = 'versión de prueba, no se guarda nada';
+  }
+
+  // ---------- Inicio ----------
+  buildNav();
+  applyBrand();
+  show('panel');
+  $('#demoReset').addEventListener('click', async () => {
+    if (!(await askConfirm('Vaciar la prueba', 'Se borra todo lo que cargaste.', { ok: 'Vaciar' }))) return;
+    state = vacio(); renderAll(); toast('Prueba vacía');
+  });
+  setSync();
+})();
+</script>
+</body>
+</html>
