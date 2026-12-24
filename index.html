@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valentín Carbone | Desarrollo de software</title>
 <meta name="description" content="Aplicaciones web y sistemas de gestión desarrollados por Valentín Carbone, con demostraciones interactivas.">
-<meta name="theme-color" content="#0f1124">
+<meta name="theme-color" content="#080916">
 <meta property="og:title" content="Valentín Carbone | Desarrollo de software">
 <meta property="og:description" content="Aplicaciones web y sistemas de gestión, con demostraciones interactivas.">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <a class="saltar" href="#proyectos">Ir a los proyectos</a>
@@ -26,7 +26,7 @@
       <p class="estudios">Tecnicatura Universitaria en Programación, UTN (en curso).</p>
       <p class="acciones">
         <a class="boton" href="#probar">Ver demostraciones</a>
-        <a class="enlace" href="https://github.com/Valentin-Gif1">Perfil de GitHub</a>
+        <a class="enlace" href="#contacto">Contacto</a>
       </p>
     </div>
   </div>
@@ -88,7 +88,7 @@
       <p class="acciones"><a class="boton" href="#probar" data-abrir="pedidos">Abrir demostración</a></p>
     </div>
     <div class="capturas sola">
-      <img src="img/pedidos.webp" width="1200" height="470" loading="lazy" alt="Lista de pedidos con cliente, localidad, estado y total. Los datos son inventados.">
+      <img src="img/pedidos.webp?v=3" width="1200" height="470" loading="lazy" alt="Lista de pedidos con cliente, localidad, estado y total. Los datos son inventados.">
     </div>
   </div>
 </section>
@@ -181,14 +181,37 @@
     </div>
   </div>
 </section>
+
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="ancho">
+    <h2 id="t-contacto">Contacto</h2>
+    <p class="bajada">Disponible para puestos de programación y soporte técnico, y para desarrollar sistemas a medida para comercios y pymes.</p>
+    <dl class="vias">
+      <div>
+        <dt>Correo</dt>
+        <dd><a href="mailto:carbonevalentin20@gmail.com">carbonevalentin20<wbr>@gmail.com</a></dd>
+        <dd class="copia"><button type="button" class="enlace" id="copiar" data-correo="carbonevalentin20@gmail.com" hidden>Copiar dirección</button></dd>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/valentin-carbone-baaa26331/" target="_blank" rel="noopener me">Valentín Carbone</a></dd>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/Valentin-Gif1" target="_blank" rel="noopener me">Valentin-Gif1</a></dd>
+      </div>
+    </dl>
+    <p id="copia-aviso" class="oculto" role="status"></p>
+  </div>
+</section>
 </main>
 
 <footer class="pie">
   <div class="ancho">
-    <p>Valentín Carbone. Código disponible en <a href="https://github.com/Valentin-Gif1">GitHub</a>.</p>
+    <p>Valentín Carbone. <a href="https://github.com/Valentin-Gif1/valentin-gif1.github.io">Código de esta página</a>.</p>
   </div>
 </footer>
 
-<script src="pagina.js"></script>
+<script src="pagina.js?v=3"></script>
 </body>
 </html>

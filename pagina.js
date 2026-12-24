@@ -33,7 +33,7 @@ const CASOS = {
     texto: 'El mismo proveedor y número habían ingresado en otro archivo. El importe se suma una sola vez.'
   }
 };
-function mostrarCaso(k) {
+function mostrarCaso(k, recorrer) {
   const c = CASOS[k];
   document.querySelectorAll('[data-caso]').forEach(b => b.setAttribute('aria-pressed', b.dataset.caso === k));
   const cab = crear('div', null, 'doc-cab'), izq = crear('div'), der = crear('div');
@@ -54,8 +54,9 @@ function mostrarCaso(k) {
   };
   $('#caso-documento').replaceChildren(cab, ...(c.filas.length ? [tabla(c.filas, 'doc-filas')] : []), tabla(c.cierre, 'doc-cierre'), crear('small', 'Documento de ejemplo con datos inventados, sin validez fiscal.'));
   $('#caso-texto').replaceChildren(crear('p', c.sello, 'sello'), crear('h3', c.titulo), crear('p', c.texto));
+  if (recorrer) { const m = $('.caso'); m.classList.remove('corre'); void m.offsetWidth; m.classList.add('corre'); } // reinicia el recorrido
 }
-document.querySelectorAll('[data-caso]').forEach(b => b.addEventListener('click', () => mostrarCaso(b.dataset.caso)));
+document.querySelectorAll('[data-caso]').forEach(b => b.addEventListener('click', () => mostrarCaso(b.dataset.caso, true)));
 mostrarCaso('suma');
 
 // ---------- Solapas ----------
@@ -70,7 +71,9 @@ function abrir(nombre, foco) {
     const si = s.id === 's-' + nombre;
     s.setAttribute('aria-selected', si);
     s.tabIndex = si ? 0 : -1;
-    $('#' + s.getAttribute('aria-controls')).hidden = !si;
+    const mesa = $('#' + s.getAttribute('aria-controls'));
+    mesa.classList.toggle('recien', si && mesa.hidden);
+    mesa.hidden = !si;
     if (si && foco) s.focus();
   });
   cargarMarco();
@@ -134,6 +137,7 @@ $('#f-comp').addEventListener('submit', e => {
   comprobantes.push(c);
   $('#f-aviso').textContent = '';
   dibujarComprobantes();
+  $('#lista-comp').lastElementChild.classList.add('nuevo');
   e.target.reset();
   f.tipo.value = c.tipo;
   f.quien.focus();
@@ -141,3 +145,55 @@ $('#f-comp').addEventListener('submit', e => {
 $('#vaciar').addEventListener('click', () => { comprobantes = []; dibujarComprobantes(); });
 $('#f-comp').reset();
 dibujarComprobantes();
+
+// ---------- Contacto ----------
+if (navigator.clipboard) {
+  const boton = $('#copiar');
+  let vuelta;
+  boton.hidden = false;
+  boton.addEventListener('click', async () => {
+    let texto = 'Dirección copiada';
+    try { await navigator.clipboard.writeText(boton.dataset.correo); } catch { texto = 'No se pudo copiar'; }
+    boton.textContent = $('#copia-aviso').textContent = texto;
+    clearTimeout(vuelta);
+    vuelta = setTimeout(() => { boton.textContent = 'Copiar dirección'; $('#copia-aviso').textContent = ''; }, 2500);
+  });
+}
+
+// ---------- Animaciones ----------
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('anima');
+  const alVer = new IntersectionObserver(vistas => vistas.forEach(v => {
+    if (!v.isIntersecting) return;
+    alVer.unobserve(v.target);
+    v.target.classList.add(v.target.matches('.caso') ? 'corre' : 'visto');
+  }), { threshold: .3 });
+  document.querySelectorAll('h2, .capturas, .caso').forEach(e => alVer.observe(e));
+
+  // Portada: las hojas acompañan el puntero y se separan al bajar. El ciclo se detiene al llegar a destino.
+  const portada = $('.talonario'), meta = { x: 0, y: 0 }, va = { x: 0, y: 0 };
+  let andando = false;
+  const paso = () => {
+    va.x += (meta.x - va.x) * .09;
+    va.y += (meta.y - va.y) * .16;
+    andando = Math.abs(meta.x - va.x) + Math.abs(meta.y - va.y) > .002;
+    if (!andando) Object.assign(va, meta);
+    portada.style.setProperty('--h1', `${(va.x * 1.2).toFixed(3)}%`);
+    portada.style.setProperty('--h2', `${(va.x * 3.5 + va.y * 9).toFixed(3)}%`);
+    portada.style.setProperty('--c', (va.x * .35 + va.y * 1.6).toFixed(3));
+    if (andando) requestAnimationFrame(paso);
+  };
+  const mover = () => { if (!andando) { andando = true; requestAnimationFrame(paso); } };
+  portada.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    meta.x = e.clientX / innerWidth * 2 - 1;
+    mover();
+  });
+  portada.addEventListener('pointerleave', () => { meta.x = 0; mover(); });
+  const bajar = () => {
+    const y = Math.min(1, scrollY / portada.offsetHeight);
+    if (y !== meta.y) { meta.y = y; mover(); }
+  };
+  addEventListener('scroll', bajar, { passive: true });
+  bajar();
+}

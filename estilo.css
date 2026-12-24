@@ -9,12 +9,13 @@
 }
 :root {
   color-scheme: dark;
-  --noche: #0f1124;
-  --alto: #181b3a;
-  --carbon: #262c82;
-  --calco: #4a53c9;
-  --texto: #e4e6f7;
-  --suave: #aeb3da;
+  --noche: #080916;
+  --alto: #0d0f22;
+  --carbon: #171b52;
+  --calco: #2f379c;
+  --linea: #6a72cf;
+  --texto: #dcdff2;
+  --suave: #a2a7cf;
   --claro: #fff;
   --aviso: #ffb3c2;
   --papel: #e9ebf8;
@@ -36,22 +37,25 @@ a { color: var(--claro); }
 .saltar:focus { left: 1rem; top: 1rem; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.boton { display: inline-block; font: inherit; font-weight: 650; color: var(--tinta); background: var(--claro); border: 0; padding: .7rem 1.25rem; text-decoration: none; cursor: pointer; border-radius: 3px; }
-.boton:hover { background: #cfd3f5; }
-.enlace { font: inherit; font-weight: 600; color: var(--claro); background: none; border: 0; padding: .7rem 0; text-decoration: underline; text-decoration-color: var(--calco); text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
+.boton { position: relative; overflow: hidden; isolation: isolate; display: inline-block; font: inherit; font-weight: 650; color: var(--tinta); background: var(--claro); border: 0; padding: .7rem 1.25rem; text-decoration: none; cursor: pointer; border-radius: 3px; }
+/* al pasar el puntero, una hoja cruza el botón con el mismo corte diagonal de la portada */
+.boton::before { content: ""; position: absolute; z-index: -1; inset: 0 -1rem; background: #b9bff2; clip-path: polygon(0 0, 0 0, -1rem 100%, -1rem 100%); transition: clip-path .3s ease-out; }
+.boton:hover::before { clip-path: polygon(0 0, calc(100% + 1rem) 0, 100% 100%, -1rem 100%); }
+.enlace { font: inherit; font-weight: 600; color: var(--claro); background: none; border: 0; padding: .7rem 0; text-decoration: underline; text-decoration-color: var(--linea); text-decoration-thickness: 2px; text-underline-offset: .3em; cursor: pointer; }
 .enlace:hover { text-decoration-color: currentColor; }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin: 1.75rem 0 0; }
 
 /* Portada */
-.talonario { position: relative; overflow: hidden; background: var(--calco); }
+/* --h1 y --h2 mueven el borde de cada hoja; --c separa las copias. Los actualiza pagina.js con el puntero y el desplazamiento. */
+.talonario { --h1: 0%; --h2: 0%; --c: 0; position: relative; overflow: hidden; background: var(--calco); }
 .hoja { padding: clamp(1.5rem, 5vh, 4rem) var(--borde) clamp(2.5rem, 7vh, 5rem); }
-.hoja-1 { position: relative; background: var(--noche); clip-path: polygon(0 0, 71% 0, 53% 100%, 0 100%); }
+.hoja-1 { position: relative; background: var(--noche); clip-path: polygon(0 0, calc(71% + var(--h1)) 0, calc(53% + var(--h1)) 100%, 0 100%); }
 .hoja-2, .hoja-3 { position: absolute; inset: 0; }
-.hoja-2 { background: var(--carbon); clip-path: polygon(0 0, 85% 0, 70% 100%, 0 100%); }
+.hoja-2 { background: var(--carbon); clip-path: polygon(0 0, calc(85% + var(--h2)) 0, calc(70% + var(--h2)) 100%, 0 100%); }
 .nombre { margin: 0; color: var(--claro); font-weight: 800; font-stretch: 118%; font-size: clamp(3.3rem, 16.2vw, 17rem); line-height: .88; letter-spacing: -.045em; }
 .nombre span { display: block; }
-.hoja-2 .nombre { transform: translate(.035em, .03em); opacity: .62; filter: blur(.6px); }
-.hoja-3 .nombre { transform: translate(.07em, .06em); color: var(--noche); opacity: .5; filter: blur(1.2px); }
+.hoja-2 .nombre { transform: translate(calc(.035em + var(--c) * .05em), calc(.03em + var(--c) * .04em)); opacity: .5; filter: blur(.6px); }
+.hoja-3 .nombre { transform: translate(calc(.07em + var(--c) * .1em), calc(.06em + var(--c) * .08em)); opacity: .28; filter: blur(1.2px); }
 .presentacion { max-width: min(32rem, 45vw); margin-top: clamp(2rem, 6vh, 4rem); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.5; }
 .estudios { font-size: 1rem; color: var(--suave); }
 @media (prefers-reduced-motion: no-preference) {
@@ -73,16 +77,16 @@ a { color: var(--claro); }
 .espejo .capturas { order: -1; }
 .capturas { position: relative; padding: 0 0 12% 0; }
 .capturas.sola { padding: 0; }
-.capturas img { border-radius: 6px; border: 1px solid #343974; }
-.capturas .celu { position: absolute; width: 23%; right: 5%; bottom: 0; border: 4px solid #343974; border-radius: 14px; }
+.capturas img { border-radius: 6px; border: 1px solid #262a55; }
+.capturas .celu { position: absolute; width: 23%; right: 5%; bottom: 0; border: 4px solid #262a55; border-radius: 14px; }
 .otros ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
-.otros a { font-weight: 650; text-decoration-color: var(--calco); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.otros a { font-weight: 650; text-decoration-color: var(--linea); text-decoration-thickness: 2px; text-underline-offset: .3em; }
 
 /* Comprobante de ejemplo y resultado del control */
 .caso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem clamp(1.5rem, 5vw, 5rem); margin: 2.5rem 0; align-items: center; }
 .caso-elegir { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; }
-.caso-elegir button { font: inherit; font-size: 1.0625rem; font-weight: 600; color: var(--claro); background: none; border: 1.5px solid #6a72cf; border-radius: 3px; padding: .5rem 1rem; cursor: pointer; text-align: left; }
-.caso-elegir button:hover:hover { background: var(--carbon); }
+.caso-elegir button { font: inherit; font-size: 1.0625rem; font-weight: 600; color: var(--claro); background: none; border: 1.5px solid var(--linea); border-radius: 3px; padding: .5rem 1rem; cursor: pointer; text-align: left; }
+.caso-elegir button:hover:not([aria-pressed=true]) { background: var(--carbon); }
 .caso-elegir button[aria-pressed=true] { background: var(--claro); border-color: var(--claro); color: var(--tinta); }
 .documento { min-height: 26rem; display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); padding: clamp(1.25rem, 3vw, 2.25rem); font-size: 1rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .doc-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1.5px solid var(--tinta); }
@@ -104,7 +108,7 @@ a { color: var(--claro); }
 .carbonico { background: var(--carbon); padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .bajada { font-size: 1.2rem; max-width: 42rem; margin-bottom: 2.25rem; }
 .solapas { display: flex; gap: .25rem; }
-.solapas button { font: inherit; font-weight: 650; color: #fff; background: #3b429c; border: 0; border-radius: 6px 6px 0 0; padding: .75rem 1.35rem; cursor: pointer; }
+.solapas button { font: inherit; font-weight: 650; color: #fff; background: #232968; border: 0; border-radius: 6px 6px 0 0; padding: .75rem 1.35rem; cursor: pointer; }
 .solapas button:hover { background: var(--calco); }
 .solapas button[aria-selected=true] { background: var(--noche); }
 .mesa { background: var(--noche); padding: clamp(1.25rem, 3vw, 2.25rem); }
@@ -116,7 +120,7 @@ a { color: var(--claro); }
 .planilla { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.5rem; }
 .planilla form { display: grid; gap: .85rem; align-content: start; }
 .planilla label { display: grid; gap: .25rem; font-weight: 600; font-size: 1rem; }
-.planilla input, .planilla select { font: inherit; font-weight: 400; font-size: 1.0625rem; width: 100%; padding: .55rem .65rem; color: var(--claro); background: var(--alto); border: 1.5px solid #6a72cf; border-radius: 3px; }
+.planilla input, .planilla select { font: inherit; font-weight: 400; font-size: 1.0625rem; width: 100%; padding: .55rem .65rem; color: var(--claro); background: var(--alto); border: 1.5px solid var(--linea); border-radius: 3px; }
 .aviso { color: var(--aviso); font-weight: 600; font-size: 1rem; margin: 0; }
 .aviso:empty { display: none; }
 .totales { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 1.5rem; }
@@ -124,10 +128,19 @@ a { color: var(--claro); }
 .totales dd { margin: 0; font-size: 1.9rem; line-height: 1.2; font-weight: 700; color: var(--claro); font-variant-numeric: tabular-nums; }
 .lista { list-style: none; margin: 0; padding: 0; }
 .lista li { padding: .85rem 1rem; margin-bottom: .5rem; background: var(--alto); overflow-wrap: anywhere; }
-.lista li.duda { background: #55203a; }
-.lista li.repetido { background: #4a3d17; }
+.lista li.duda { background: #431a2e; }
+.lista li.repetido { background: #3a3012; }
 .lista b { display: block; color: var(--claro); }
 .lista .vacia { background: none; padding: 0; color: var(--suave); }
+
+/* Contacto */
+.contacto { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(2rem, 5vw, 4rem); }
+.vias { margin: 0; }
+.vias div { display: grid; grid-template-columns: 9rem auto 1fr; align-items: baseline; gap: .25rem 1.5rem; padding: 1.1rem 0; }
+.vias dt { color: var(--suave); }
+.vias dd { margin: 0; }
+.vias dd > a { font-size: clamp(1.3rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 700; font-stretch: 108%; letter-spacing: -.015em; text-decoration-color: var(--linea); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.vias dd > a:hover { text-decoration-color: currentColor; }
 
 .pie { padding: 2.5rem 0; color: var(--suave); }
 .pie p { margin: 0; }
@@ -140,8 +153,8 @@ a { color: var(--claro); }
   /* en pantallas chicas las hojas se ven solo detrás del nombre, para dejar lugar al texto */
   .hoja { padding-top: 2.5rem; }
   .hoja-1 { clip-path: none; padding: 0; background: none; animation: none; }
-  .hoja-1 .nombre { padding: 2.5rem var(--margen) 1.75rem; background: var(--noche); clip-path: polygon(0 0, 72% 0, 58% 100%, 0 100%); }
-  .hoja-2 { clip-path: polygon(0 0, 84% 0, 72% 100%, 0 100%); }
+  .hoja-1 .nombre { padding: 2.5rem var(--margen) 1.75rem; background: var(--noche); clip-path: polygon(0 0, calc(72% + var(--h1)) 0, calc(58% + var(--h1)) 100%, 0 100%); }
+  .hoja-2 { clip-path: polygon(0 0, calc(84% + var(--h2)) 0, calc(72% + var(--h2)) 100%, 0 100%); }
   .presentacion { max-width: none; background: var(--noche); position: relative; margin: -1px 0 0; padding: 1.5rem var(--margen) 2.5rem; }
   .solapas button { padding: .7rem .8rem; }
 }
@@ -151,7 +164,50 @@ a { color: var(--claro); }
   .solapas { display: grid; grid-template-columns: 1fr 1fr; }
   .solapas button { border-radius: 0; }
   .doc-cab { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
+  .vias div { grid-template-columns: minmax(0, 1fr); }
+  .vias .enlace { padding: .3rem 0; }
   .doc-cab div:last-child { grid-column: 1 / -1; }
   .documento { font-size: .95rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Animaciones. La clase .anima la agrega pagina.js solo si el visitante no pidió reducir el movimiento;
+   sin ella, todo el contenido se ve completo desde el comienzo. */
+.anima h2:not(.visto) { opacity: 0; }
+.anima h2.visto { animation: asentar .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes asentar {
+  from { opacity: 0; transform: translate(-.3em, 0); text-shadow: .3em .14em 0 var(--linea), .6em .28em 0 var(--calco); }
+  35% { opacity: 1; }
+  to { text-shadow: 0 0 0 transparent, 0 0 0 transparent; }
+}
+/* una hoja de carbónico cruza la captura y la deja a la vista */
+.anima .capturas::before { content: ""; position: absolute; inset: 0; background: var(--calco); clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); pointer-events: none; }
+.anima .capturas:not(.visto) img { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+.anima .capturas.visto::before { animation: hoja-pasa 1.1s cubic-bezier(.6, 0, .2, 1); }
+.anima .capturas.visto img { animation: revelar 1.1s cubic-bezier(.6, 0, .2, 1) backwards; }
+.anima .capturas.visto .celu { animation: subir .7s .75s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes hoja-pasa {
+  0% { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); }
+  50% { clip-path: polygon(0 0, 95% 0, 75% 100%, 0 100%); }
+  100% { clip-path: polygon(120% 0, 120% 0, 100% 100%, 100% 100%); }
+}
+@keyframes revelar {
+  0%, 25% { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); }
+  100% { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); }
+}
+@keyframes subir { from { opacity: 0; transform: translateY(18%); } }
+/* el control recorre el comprobante, marca el dato y recién después da el resultado */
+.documento { position: relative; overflow: hidden; }
+.anima .caso:not(.corre) #caso-texto { opacity: 0; }
+.anima .corre .documento::after { content: ""; position: absolute; inset: 0 0 auto; height: 5rem; border-bottom: 3px solid var(--calco); background: linear-gradient(transparent, rgb(47 55 156 / .22)); animation: recorrer 1.1s ease-in-out both; }
+.anima .corre .marcado { animation: marcar .3s .95s backwards; }
+.anima .corre .sello { animation: sellar .28s 1.25s cubic-bezier(.3, 0, .6, 1) backwards; }
+.anima .corre h3, .anima .corre .sello ~ p { animation: aparecer .4s 1.45s backwards; }
+@keyframes recorrer { from { top: -5rem; } 95% { opacity: 1; } to { top: 100%; opacity: 0; } }
+@keyframes marcar { from { background: transparent; box-shadow: 0 0 0 .3rem transparent; } }
+@keyframes sellar { from { opacity: 0; transform: scale(1.7) rotate(-5deg); } }
+@keyframes aparecer { from { opacity: 0; } }
+.anima .mesa.recien { animation: aparecer .3s; }
+.anima .lista .nuevo { animation: asentar-fila .4s cubic-bezier(.2, .7, .2, 1); }
+@keyframes asentar-fila { from { opacity: 0; transform: translateY(-.75rem); } }
+
+@media (prefers-reduced-motion: reduce) { .boton::before { transition: none; } html { scroll-behavior: auto; } }
